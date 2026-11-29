@@ -266,7 +266,6 @@
     jellyfin-tui
     kew
     mpv
-    yt-dlp
     cava
     chafa
     pomodoro
