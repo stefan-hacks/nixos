@@ -266,6 +266,7 @@
     ffmpeg
     jellyfin-tui
     kew
+    yt-dlp
     mpv
     cava
     chafa
