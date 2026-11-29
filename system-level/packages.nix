@@ -265,7 +265,9 @@
     ffmpeg
     jellyfin-tui
     kew
-    yt-dlp
+    (yt-dlp.override {
+      jsRuntime = nodejs;
+    })
     mpv
     cava
     chafa
