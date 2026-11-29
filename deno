@@ -1,4 +1,0 @@
-/nix/store/g42ddss0kxyxsi4cv3i9lc3phdjnhs19-nixos-system-ghost-26.05.20261127.2ced669.drv
-└───/nix/store/l03hmrpg69vpkxwzjryb43gi3rh7fwlk-system-path.drv[0m
-    └───/nix/store/rsr8yxwcza458bw72cxw3akih61frzvf-yt-dlp-2026.11.23.drv[0m
-        └───/nix/store/18450h7sdx2zr2pv401axjml110r0n0p-deno-2.9.8.drv[0m
