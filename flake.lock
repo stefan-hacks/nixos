@@ -60,11 +60,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796039692,
-        "narHash": "sha256-pzjwNhJthTX7tCz+AWBRgXZUVb9BnrL5znWkYxSciIU=",
+        "lastModified": 1796041239,
+        "narHash": "sha256-TB/GaI4mVEQGM8Akk3WPf/ynM355KTRnbEZ7N13AMfU=",
         "owner": "stefan-hacks",
         "repo": "gnome-island",
-        "rev": "df1554abc2076deef56abe34ea30c44a64bfac06",
+        "rev": "28d469490163856444298bb166d82b14a38f9a1e",
         "type": "github"
       },
       "original": {
