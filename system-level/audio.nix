@@ -17,7 +17,18 @@
     };
   };
 
-  # Workaround for HP laptop mute LED always on.
+  # Force the legacy Intel HDA driver instead of SOF (Sound Open Firmware).
+  # The SOF driver does not correctly propagate Realtek ALC285 mute LED quirks
+  # on HP EliteBook 840 G8, causing the mute LED to stay on permanently.
+  # Debian on the same hardware uses the legacy driver and the LED toggles
+  # correctly.  dsp_driver=1 selects the classic snd-hda-intel path.
+  # See: https://discourse.nixos.org/t/no-sound-on-hp-spectre-14t-20-09/12613
+  boot.extraModprobeConfig = ''
+    options snd-intel-dspcfg dsp_driver=1
+  '';
+
+  # Workaround for HP laptop mute LED always on (fallback if the modprobe
+  # option alone does not fully resolve the issue).
   # The ALSA ctl-led "follow-mute" mode does not correctly drive the LED on
   # some HP EliteBook models (ALC285 codec).  Writing "off" disables the
   # LED-following logic entirely so the light stays off.
