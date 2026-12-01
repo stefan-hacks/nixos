@@ -1,9 +1,7 @@
 # EasyEffects — declarative output presets
 # Home Manager writes these to:
 #   $XDG_DATA_HOME/easyeffects/output/
-{ ... }:
-
-{
+{...}: {
   services.easyeffects = {
     enable = true;
 
