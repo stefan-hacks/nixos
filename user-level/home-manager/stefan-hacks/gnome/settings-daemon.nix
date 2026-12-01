@@ -7,6 +7,14 @@
       window-state = lib.hm.gvariant.mkTuple [980 640 false];
     };
 
+    "org/gnome/portal/filechooser/com.github.wwmm.easyeffects" = {
+      last-folder-path = "/home/stefan-hacks/Downloads";
+    };
+
+    "org/gnome/portal/filechooser/com.ktechpit.whatsie" = {
+      last-folder-path = "/home/stefan-hacks/Documents";
+    };
+
     "org/gnome/portal/filechooser/firefox" = {
       last-folder-path = "/home/stefan-hacks/Downloads";
     };

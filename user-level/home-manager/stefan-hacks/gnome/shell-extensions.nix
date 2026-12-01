@@ -85,24 +85,46 @@
     };
 
     "org/gnome/shell/extensions/isle" = {
+      alert-bluetooth-battery = true;
       app-usage = true;
+      auto-hide = "off";
+      auto-theme-current-bundle = "Cold Steel";
+      auto-theme-enabled = true;
+      cava-bars = 64;
       cava-enabled = true;
+      cava-height-pct = 48;
+      cava-zoom = 90;
       clipboard-layout = "horizontal";
       clock-date = false;
       compact-song-title = true;
       devices-page = true;
+      focus-dnd-owned = false;
       glass-tint = 100;
       hover-delay = 80;
       island-in-top-bar = true;
       island-shape = "notch";
       island-theme = "gnome";
+      keep-gnome-clock = false;
       lyrics-providers-off = ["musixmatch"];
       mini-bars-cover-color = true;
       preview-settings = true;
+      shortcut-apps = [];
+      shortcut-devices = [];
+      shortcut-focus = [];
+      shortcut-music = [];
+      shortcut-notifications = [];
+      shortcut-reminders = [];
+      shortcut-shelf = [];
+      shortcut-system = [];
       top-bar-black-with-windows = false;
+      top-bar-clock = "off";
+      top-bar-clock-shows = "date";
       top-bar-color = true;
       top-bar-opacity = 0;
       top-bar-style = "glass";
+      track-peek = true;
+      update-shown = "1.8.0";
+      weather-city = "bedford";
     };
 
     "org/gnome/shell/extensions/libpanel" = {
