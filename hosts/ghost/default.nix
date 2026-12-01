@@ -39,10 +39,16 @@ _: {
 
   networking.hostName = "ghost";
 
-  # LUKS encrypted root
-  boot.initrd.luks.devices."cryptroot" = {
-    device = "/dev/disk/by-uuid/88885349-8ff1-433e-82d6-5d62717c1cac";
-    allowDiscards = true;
+  boot = {
+    # LUKS encrypted root
+    initrd.luks.devices."cryptroot" = {
+      device = "/dev/disk/by-uuid/88885349-8ff1-433e-82d6-5d62717c1cac";
+      allowDiscards = true;
+    };
+
+    # Plymouth graphical boot splash + LUKS unlock prompt.
+    # Uses the default theme (spinner) showing a lock icon for LUKS unlock.
+    plymouth.enable = true;
   };
 
   system.stateVersion = "26.05";
