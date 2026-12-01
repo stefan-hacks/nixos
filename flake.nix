@@ -58,87 +58,76 @@
     };
   };
 
-  outputs = inputs @ {
-    nixpkgs,
-    home-manager,
-    treefmt-nix,
-    ...
-  }: let
-    system = "x86_64-linux";
+  outputs = inputs @ { nixpkgs, home-manager, treefmt-nix, ... }:
+    let
+      system = "x86_64-linux";
 
-    hostNames = ["ghost" "titan" "minimal" "server"];
+      mkHost = import ./lib/mkHost.nix { inherit inputs nixpkgs home-manager; };
 
-    mkHost = hostName:
-      nixpkgs.lib.nixosSystem {
-        inherit system;
+      treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
+        projectRootFile = "flake.nix";
+        programs.alejandra.enable = true;
+        programs.deadnix.enable = true;
+      };
+    in {
+      formatter.${system} = treefmtEval.config.build.wrapper;
 
-        specialArgs = {
-          inherit inputs hostName;
-          usernames = ["stefan-hacks"];
+      nixosConfigurations = {
+        ghost = mkHost {
+          hostName = "ghost";
+          hostPath = ./hosts/ghost;
+          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/ghost.nix;
         };
 
-        modules = [
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "backup";
-              extraSpecialArgs = {inherit inputs;};
-              users.stefan-hacks = {
-                imports = [
-                  inputs.nixdatifier.homeManagerModules.default
-                  inputs.pure-vim.homeManagerModules.default
-                  inputs.por-cli.homeManagerModules.default
-                  inputs.gnome-island.homeManagerModules.gnome-island
-                  ./user-level/home-manager/stefan-hacks/default.nix
-                ];
-              };
-            };
-          }
-          ./hosts/${hostName}
-        ];
+        titan = mkHost {
+          hostName = "titan";
+          hostPath = ./hosts/titan;
+          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/titan.nix;
+        };
+
+        minimal = mkHost {
+          hostName = "minimal";
+          hostPath = ./hosts/minimal;
+          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/minimal.nix;
+        };
+
+        server = mkHost {
+          hostName = "server";
+          hostPath = ./hosts/server;
+          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/server.nix;
+        };
       };
 
-    treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
-      projectRootFile = "flake.nix";
-      programs.alejandra.enable = true;
-      programs.deadnix.enable = true;
-    };
-  in {
-    formatter.${system} = treefmtEval.config.build.wrapper;
-    nixosConfigurations = nixpkgs.lib.genAttrs hostNames mkHost;
+      # Development shell with quality-check tools
+      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
+        name = "nixos-quality";
+        packages = with nixpkgs.legacyPackages.${system}; [
+          deadnix
+          statix
+          nixpkgs-fmt
+          treefmtEval.config.build.wrapper
+        ];
+        shellHook = ''
+          echo "NixOS quality-check environment"
+          echo "  deadnix .       # scan for dead code"
+          echo "  statix check    # lint Nix code"
+          echo "  nix fmt         # auto-format all files"
+          echo "  nix flake check # evaluate all checks"
+        '';
+      };
 
-    # Development shell with quality-check tools
-    devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
-      name = "nixos-quality";
-      packages = with nixpkgs.legacyPackages.${system}; [
-        deadnix
-        statix
-        nixpkgs-fmt
-        treefmtEval.config.build.wrapper
-      ];
-      shellHook = ''
-        echo "NixOS quality-check environment"
-        echo "  deadnix .       # scan for dead code"
-        echo "  statix check    # lint Nix code"
-        echo "  nix fmt         # auto-format all files"
-        echo "  nix flake check # evaluate all checks"
-      '';
+      # Flake checks — run automatically during `nix flake check`
+      checks.${system}.deadnix =
+        nixpkgs.legacyPackages.${system}.runCommand "deadnix-check"
+        {
+          nativeBuildInputs = [ nixpkgs.legacyPackages.${system}.deadnix ];
+        }
+        ''
+          cp -r ${./.} src
+          chmod -R +w src
+          cd src
+          deadnix --fail .
+          touch $out
+        '';
     };
-
-    # Flake checks — run automatically during `nix flake check`
-    checks.${system}.deadnix =
-      nixpkgs.legacyPackages.${system}.runCommand "deadnix-check"
-      {
-        nativeBuildInputs = [nixpkgs.legacyPackages.${system}.deadnix];
-      }
-      ''
-        cp -r ${./.} src
-        chmod -R +w src
-        cd src
-        deadnix --fail .
-        touch $out
-      '';
-  };
 }
