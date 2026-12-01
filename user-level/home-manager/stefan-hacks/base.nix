@@ -1,5 +1,6 @@
-# Home Manager entry point for stefan-hacks
-{config, ...}: {
+{ config, ... }:
+
+{
   imports = [
     ./programs/aliases.nix
     ./programs/bash.nix
@@ -16,20 +17,17 @@
     ./programs/nixdatifier.nix
     ./programs/color-profiles.nix
     ./programs/tailspin.nix
-    # ./programs/easyeffects
-    ./gnome
   ];
 
-  # User environment
   home = {
     username = "stefan-hacks";
     homeDirectory = "/home/stefan-hacks";
     stateVersion = "26.05";
 
-    # Ensure ~/.local/bin is on PATH.
     sessionPath = [
       "${config.home.homeDirectory}/.local/bin"
     ];
+
     sessionVariables = {
       NH_FLAKE = "/home/stefan-hacks/.config/nixos";
     };
@@ -39,6 +37,5 @@
     pure-vim.enable = true;
     por-cli.enable = true;
     home-manager.enable = true;
-    gnome-island.enable = true;
   };
 }
