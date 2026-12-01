@@ -1,6 +1,5 @@
 # Kanata keyboard remapping
-{ pkgs, ... }:
-{
+{pkgs, ...}: {
   services.kanata = {
     enable = true;
     keyboards = {
@@ -322,8 +321,8 @@
   };
   systemd.services.kanata-resume = {
     description = "Restart kanata after resume";
-    after = [ "suspend.target" "hibernate.target" ];
-    wantedBy = [ "suspend.target" "hibernate.target" ];
+    after = ["suspend.target" "hibernate.target"];
+    wantedBy = ["suspend.target" "hibernate.target"];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${pkgs.systemd}/bin/systemctl restart kanata.service";

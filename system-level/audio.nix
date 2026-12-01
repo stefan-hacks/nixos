@@ -23,6 +23,6 @@ _: {
   # ordering ensures RTKit is available when PipeWire needs it.
   # To revert: remove this systemd.user.services block.
   systemd.user.services.pipewire = {
-    after = [ "rtkit-daemon.service" ];
+    after = ["rtkit-daemon.service"];
   };
 }

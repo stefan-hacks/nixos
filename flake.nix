@@ -58,76 +58,80 @@
     };
   };
 
-  outputs = inputs @ { nixpkgs, home-manager, treefmt-nix, ... }:
-    let
-      system = "x86_64-linux";
+  outputs = inputs @ {
+    nixpkgs,
+    home-manager,
+    treefmt-nix,
+    ...
+  }: let
+    system = "x86_64-linux";
 
-      mkHost = import ./lib/mkHost.nix { inherit inputs nixpkgs home-manager; };
+    mkHost = import ./lib/mkHost.nix {inherit inputs nixpkgs home-manager;};
 
-      treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
-        projectRootFile = "flake.nix";
-        programs.alejandra.enable = true;
-        programs.deadnix.enable = true;
-      };
-    in {
-      formatter.${system} = treefmtEval.config.build.wrapper;
-
-      nixosConfigurations = {
-        ghost = mkHost {
-          hostName = "ghost";
-          hostPath = ./hosts/ghost;
-          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/ghost.nix;
-        };
-
-        titan = mkHost {
-          hostName = "titan";
-          hostPath = ./hosts/titan;
-          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/titan.nix;
-        };
-
-        minimal = mkHost {
-          hostName = "minimal";
-          hostPath = ./hosts/minimal;
-          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/minimal.nix;
-        };
-
-        server = mkHost {
-          hostName = "server";
-          hostPath = ./hosts/server;
-          hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/server.nix;
-        };
-      };
-
-      # Development shell with quality-check tools
-      devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
-        name = "nixos-quality";
-        packages = with nixpkgs.legacyPackages.${system}; [
-          deadnix
-          statix
-          nixpkgs-fmt
-          treefmtEval.config.build.wrapper
-        ];
-        shellHook = ''
-          echo "NixOS quality-check environment"
-          echo "  deadnix .       # scan for dead code"
-          echo "  statix check    # lint Nix code"
-          echo "  nix fmt         # auto-format all files"
-          echo "  nix flake check # evaluate all checks"
-        '';
-      };
-
-      # Flake checks — run automatically during `nix flake check`
-      checks.${system}.deadnix =
-        nixpkgs.legacyPackages.${system}.runCommand "deadnix-check"
-        {
-          nativeBuildInputs = [ nixpkgs.legacyPackages.${system}.deadnix ];
-        }
-        ''
-          cp -r ${./.} src
-          chmod -R +w src
-          cd src
-          deadnix --fail .
-          touch $out
-        '';
+    treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
+      projectRootFile = "flake.nix";
+      programs.alejandra.enable = true;
+      programs.deadnix.enable = true;
     };
+  in {
+    formatter.${system} = treefmtEval.config.build.wrapper;
+
+    nixosConfigurations = {
+      ghost = mkHost {
+        hostName = "ghost";
+        hostPath = ./hosts/ghost;
+        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/ghost.nix;
+      };
+
+      titan = mkHost {
+        hostName = "titan";
+        hostPath = ./hosts/titan;
+        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/titan.nix;
+      };
+
+      minimal = mkHost {
+        hostName = "minimal";
+        hostPath = ./hosts/minimal;
+        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/minimal.nix;
+      };
+
+      server = mkHost {
+        hostName = "server";
+        hostPath = ./hosts/server;
+        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/server.nix;
+      };
+    };
+
+    # Development shell with quality-check tools
+    devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
+      name = "nixos-quality";
+      packages = with nixpkgs.legacyPackages.${system}; [
+        deadnix
+        statix
+        nixpkgs-fmt
+        treefmtEval.config.build.wrapper
+      ];
+      shellHook = ''
+        echo "NixOS quality-check environment"
+        echo "  deadnix .       # scan for dead code"
+        echo "  statix check    # lint Nix code"
+        echo "  nix fmt         # auto-format all files"
+        echo "  nix flake check # evaluate all checks"
+      '';
+    };
+
+    # Flake checks — run automatically during `nix flake check`
+    checks.${system}.deadnix =
+      nixpkgs.legacyPackages.${system}.runCommand "deadnix-check"
+      {
+        nativeBuildInputs = [nixpkgs.legacyPackages.${system}.deadnix];
+      }
+      ''
+        cp -r ${./.} src
+        chmod -R +w src
+        cd src
+        deadnix --fail .
+        touch $out
+      '';
+  };
 }

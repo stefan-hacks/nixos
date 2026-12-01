@@ -18,8 +18,8 @@ _: {
   # automatically, but this ordering eliminates the noise.
   # To revert: remove this systemd.services block.
   systemd.services.mullvad-daemon = {
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
+    after = ["network-online.target"];
+    wants = ["network-online.target"];
   };
 
   # Disable ModemManager — desktop workstation with no cellular/WWAN card
