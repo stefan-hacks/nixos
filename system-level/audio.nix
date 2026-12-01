@@ -1,5 +1,5 @@
 # Audio configuration
-{...}: {
+_: {
   services.pipewire = {
     enable = true;
     alsa.enable = true;
