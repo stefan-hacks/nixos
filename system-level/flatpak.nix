@@ -2,7 +2,11 @@
 # All GUI desktop apps listed here are installed system-wide so every user
 # can launch them.  Corresponding nixpkgs packages should be REMOVED from
 # system-level/packages.nix to avoid duplication.
-{inputs, pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   imports = [
     inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
