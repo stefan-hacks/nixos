@@ -64,7 +64,7 @@
     };
 
     "org/gnome/software" = {
-      check-timestamp = lib.hm.gvariant.mkInt64 1795590238;
+      check-timestamp = lib.hm.gvariant.mkInt64 1796127179;
       first-run = false;
       flatpak-purge-timestamp = lib.hm.gvariant.mkInt64 1795222605;
     };
