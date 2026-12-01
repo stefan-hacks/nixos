@@ -1,5 +1,6 @@
 # Kanata keyboard remapping
-_: {
+{ pkgs, ... }:
+{
   services.kanata = {
     enable = true;
     keyboards = {
@@ -304,6 +305,28 @@ _: {
           ;; lrld is a default shortcut to reload the configuration found on layer 3 in place of f12
         '';
       };
+    };
+  };
+
+  # FIX (2026-12-01): Add restart policy and post-resume restart for kanata.
+  # kanata polls /dev/input/event* file descriptors. During suspend/resume (S3/S4),
+  # the kernel interrupts blocked syscalls with EINTR. kanata logs this as ERROR but
+  # recovers; adding a restart policy ensures it cleanly restarts if the poll loop breaks.
+  # The post-resume unit additionally restarts kanata after waking from sleep.
+  # To revert: remove this systemd.services block.
+  systemd.services.kanata = {
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = "2s";
+    };
+  };
+  systemd.services.kanata-resume = {
+    description = "Restart kanata after resume";
+    after = [ "suspend.target" "hibernate.target" ];
+    wantedBy = [ "suspend.target" "hibernate.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl restart kanata.service";
     };
   };
 }

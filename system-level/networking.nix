@@ -12,6 +12,16 @@ _: {
 
   services.mullvad-vpn.enable = true;
 
+  # FIX (2026-12-01): Delay mullvad-daemon startup until network is online.
+  # mullvad-daemon starts before NetworkManager has fully established connectivity
+  # after boot/wake, causing "Cannot reach the API" error spam. The daemon retries
+  # automatically, but this ordering eliminates the noise.
+  # To revert: remove this systemd.services block.
+  systemd.services.mullvad-daemon = {
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
+  };
+
   # Disable ModemManager — desktop workstation with no cellular/WWAN card
   networking.modemmanager.enable = false;
 
