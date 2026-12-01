@@ -185,7 +185,7 @@
           # Additional bat-extras convenience aliases
           alias man='batman'
           alias diff='batdiff'
-          alias grep='batgrep'
+          # alias grep='batgrep'
           alias watch='batwatch'
           alias ts='tspin'
 
