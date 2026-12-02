@@ -7,6 +7,7 @@ _: {
     extraGroups = [
       "networkmanager"
       "wheel"
+      "inputs"
       "video"
       "audio"
       "dialout"
