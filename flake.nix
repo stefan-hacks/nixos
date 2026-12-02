@@ -52,6 +52,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    steelseries-gg-linux = {
+      url = "github:stefan-hacks/steelseries-gg-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     kitty-scrollback = {
       url = "github:mikesmithgh/kitty-scrollback.nvim/v8.0.0";
       flake = false;

@@ -1,4 +1,4 @@
-_: {
+{inputs, ...}: {
   imports = [
     ./hardware-configuration.nix
     ../../lib/base-system.nix
@@ -26,7 +26,7 @@ _: {
     ../../system-level/theming.nix
     ../../system-level/flatpak.nix
     ../../system-level/nvf.nix
-    ../../system-level/steelseries.nix
+    inputs.steelseries-gg-linux.nixosModules.default
 
     # ── Disko (uncomment during initial install only) ──
     # Imports the disko module from nix-community/disko and the declarative
@@ -54,6 +54,9 @@ _: {
 
   system.stateVersion = "26.05";
 
-  # Enable SteelSeries GG for the Apex 3 TKL keyboard
-  hardware.steelseries.enable = true;
+  # SteelSeries GG for Linux (Engine, Sonar, Moments, Prism, GameSense)
+  programs.steelseries-gg-linux = {
+    enable = true;
+    users = ["stefan-hacks"];
+  };
 }
