@@ -11,12 +11,17 @@
     inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
 
-  # FIX (2026-12-01): Firefox Flatpak 161 content sandbox crashes on NixOS.
+  # FIX (2026-12-02): Firefox Flatpak 161 content sandbox crashes on NixOS.
   # The nested content process sandbox fails with EPERM when creating user
-  # namespaces inside the Flatpak container. Disabling it allows YouTube/media
-  # to load. The Flatpak sandbox itself still isolates Firefox from the host.
+  # namespaces inside the Flatpak container. Disabling ONLY the RDD (Remote
+  # Data Decoder) sandbox fixes YouTube/media while keeping tab process
+  # isolation intact. The Flatpak sandbox itself still isolates Firefox from
+  # the host.
   system.activationScripts.flatpak-firefox-sandbox-fix = ''
-    ${pkgs.flatpak}/bin/flatpak override --system org.mozilla.firefox --env=MOZ_DISABLE_CONTENT_SANDBOX=1 2>/dev/null || true
+    ${pkgs.flatpak}/bin/flatpak override --system org.mozilla.firefox \
+      --unset-env=MOZ_DISABLE_CONTENT_SANDBOX 2>/dev/null || true
+    ${pkgs.flatpak}/bin/flatpak override --system org.mozilla.firefox \
+      --env=MOZ_DISABLE_RDD_SANDBOX=1 2>/dev/null || true
   '';
 
   services.flatpak = {
