@@ -118,7 +118,7 @@ nix develop
 │   ├── desktop.nix                 # GNOME DE + extensions
 │   ├── fail2ban.nix                # Intrusion prevention
 │   ├── firewall.nix                # nftables rules
-│   ├── flatpak.nix                 # Declarative system-wide flatpaks + Firefox RDD sandbox override
+│   ├── flatpak.nix                 # Declarative system-wide flatpaks
 │   ├── fwupd.nix                   # Firmware update daemon
 │   ├── grc.nix                     # Generic Colouriser aliases for 80+ commands
 │   ├── hardening.nix               # Security hardening (audit, usbguard, sysctl)
@@ -375,7 +375,7 @@ If you already have a working NixOS system and just want the user dotfiles:
 | `desktop.nix` | GNOME DE + extensions |
 | `fail2ban.nix` | SSH brute-force protection |
 | `firewall.nix` | nftables rules (specific ports, no wide ranges) |
-| `flatpak.nix` | Declarative flatpak apps + Firefox RDD sandbox workaround |
+| `flatpak.nix` | Declarative flatpak apps |
 | `fwupd.nix` | Firmware update daemon (fwupdmgr) |
 | `grc.nix` | Generic Colouriser aliases for 80+ system commands |
 | `hardening.nix` | Security hardening (audit, usbguard, sysctl) |
@@ -680,7 +680,6 @@ systemd.timers.fwupd-refresh.enable = false;
 
 | Issue | Workaround | File |
 |---|---|---|
-| Flatpak Firefox `clone()` EPERM on YouTube | RDD-only sandbox disable via flatpak override | `system-level/flatpak.nix` |
 | systemd 262 cyclic transaction with NetworkManager | `NetworkManager-wait-online` disabled | `system-level/networking.nix` |
 | GHC 9.12 breaks `language-docker` → `hadolint` | `docker.enable = false` in nvf | `system-level/nvf.nix` |
 | NixOS 26.11 removes scripted stage 1 | `boot.initrd.verbose` removed | `system-level/boot.nix` |
