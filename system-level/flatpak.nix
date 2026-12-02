@@ -69,7 +69,6 @@
       "org.localsend.localsend_app"
       "io.gitlab.adhami3310.Impression"
       "net.nokyan.Resources"
-      "com.usebottles.bottles"
       "com.github.tchx84.Flatseal"
 
       # ── Email / PIM ──

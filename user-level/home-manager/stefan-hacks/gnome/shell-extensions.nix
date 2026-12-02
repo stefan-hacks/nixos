@@ -12,13 +12,13 @@
     };
 
     "org/gnome/shell/extensions/blur-my-shell" = {
+      pipelines = [(lib.hm.gvariant.mkDictionaryEntry ["pipeline_default" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Default")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "dual_kawase_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_000000000000")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["unscaled_radius" (lib.hm.gvariant.mkVariant 30)]) (lib.hm.gvariant.mkDictionaryEntry ["brightness" (lib.hm.gvariant.mkVariant 0.59999999999999998)])])])])])])]]) (lib.hm.gvariant.mkDictionaryEntry ["pipeline_default_light" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Default (Light mode)")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "dual_kawase_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_default_light_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["unscaled_radius" (lib.hm.gvariant.mkVariant 30)]) (lib.hm.gvariant.mkDictionaryEntry ["brightness" (lib.hm.gvariant.mkVariant 1)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "color")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_default_light_color")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["color" (lib.hm.gvariant.mkVariant (lib.hm.gvariant.mkTuple [1.0 1.0 1.0 0.5]))]) (lib.hm.gvariant.mkDictionaryEntry ["blend_mode" (lib.hm.gvariant.mkVariant 3)])])])])])])]]) (lib.hm.gvariant.mkDictionaryEntry ["pipeline_liquid_glass" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Liquid Glass")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "luminosity")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_liquid_glass_luminosity")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["saturation_multiplicator" (lib.hm.gvariant.mkVariant 1.1000000000000001)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "refraction")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_liquid_glass_refraction")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["tint" (lib.hm.gvariant.mkVariant 0)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "noise")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_liquid_glass_noise")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["noise" (lib.hm.gvariant.mkVariant 0.10000000000000001)])])])])])])]]) (lib.hm.gvariant.mkDictionaryEntry ["pipeline_vapor_glass" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Vapor Glass")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "luminosity")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_vapor_glass_luminosity")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["saturation_multiplicator" (lib.hm.gvariant.mkVariant 1.1000000000000001)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "wave")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_vapor_glass_wave")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "refraction")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_vapor_glass_refraction")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["tint" (lib.hm.gvariant.mkVariant 0)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "noise")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_vapor_glass_noise")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["noise" (lib.hm.gvariant.mkVariant 0.10000000000000001)])])])])])])]]) (lib.hm.gvariant.mkDictionaryEntry ["pipeline_classic_light_background" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Classic Light Background")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "dual_kawase_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_classic_light_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["unscaled_radius" (lib.hm.gvariant.mkVariant 30)]) (lib.hm.gvariant.mkDictionaryEntry ["brightness" (lib.hm.gvariant.mkVariant 0.59999999999999998)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "color")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_classic_light_color")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["color" (lib.hm.gvariant.mkVariant (lib.hm.gvariant.mkTuple [1.0 1.0 1.0 0.25]))]) (lib.hm.gvariant.mkDictionaryEntry ["blend_mode" (lib.hm.gvariant.mkVariant 17)])])])])])])]]) (lib.hm.gvariant.mkDictionaryEntry ["pipeline_classic_dark_background" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Classic Dark Background")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "dual_kawase_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_classic_dark_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["unscaled_radius" (lib.hm.gvariant.mkVariant 30)]) (lib.hm.gvariant.mkDictionaryEntry ["brightness" (lib.hm.gvariant.mkVariant 0.59999999999999998)])])])]) (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "color")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_classic_dark_color")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["color" (lib.hm.gvariant.mkVariant (lib.hm.gvariant.mkTuple [0.40000000000000002 0.40000000000000002 0.40000000000000002 0.34999999999999998]))]) (lib.hm.gvariant.mkDictionaryEntry ["blend_mode" (lib.hm.gvariant.mkVariant 17)])])])])])])]]) (lib.hm.gvariant.mkDictionaryEntry ["pipeline_migrated_dynamic_blur" [(lib.hm.gvariant.mkDictionaryEntry ["name" (lib.hm.gvariant.mkVariant "Migrated dynamic blur")]) (lib.hm.gvariant.mkDictionaryEntry ["effects" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["type" (lib.hm.gvariant.mkVariant "dual_kawase_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["id" (lib.hm.gvariant.mkVariant "effect_migrated_dynamic_blur")]) (lib.hm.gvariant.mkDictionaryEntry ["params" (lib.hm.gvariant.mkVariant [(lib.hm.gvariant.mkDictionaryEntry ["unscaled_radius" (lib.hm.gvariant.mkVariant 60)]) (lib.hm.gvariant.mkDictionaryEntry ["brightness" (lib.hm.gvariant.mkVariant 0.59999999999999998)])])])])])])]])];
       rounded-blur-found = false;
-      settings-version = 2;
+      settings-version = 10;
     };
 
     "org/gnome/shell/extensions/blur-my-shell/appfolder" = {
-      brightness = 0.59999999999999998;
-      sigma = 30;
+      pipeline = "pipeline_migrated_dynamic_blur";
       style-dialogs = 3;
     };
 
@@ -34,9 +34,7 @@
 
     "org/gnome/shell/extensions/blur-my-shell/dash-to-dock" = {
       blur = true;
-      brightness = 0.59999999999999998;
-      pipeline = "pipeline_default_rounded";
-      sigma = 30;
+      pipeline = "pipeline_default";
       static-blur = true;
       style-dash-to-dock = 0;
     };
@@ -52,10 +50,12 @@
 
     "org/gnome/shell/extensions/blur-my-shell/panel" = {
       blur = false;
-      brightness = 0.59999999999999998;
       corner-radius = 0;
       pipeline = "pipeline_default";
-      sigma = 30;
+    };
+
+    "org/gnome/shell/extensions/blur-my-shell/popup" = {
+      screenshot-corner-radius = 36;
     };
 
     "org/gnome/shell/extensions/blur-my-shell/screenshot" = {
@@ -63,8 +63,7 @@
     };
 
     "org/gnome/shell/extensions/blur-my-shell/window-list" = {
-      brightness = 0.59999999999999998;
-      sigma = 30;
+      pipeline = "pipeline_migrated_dynamic_blur";
     };
 
     "org/gnome/shell/extensions/dynamic-music-pill" = {
