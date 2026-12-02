@@ -73,8 +73,26 @@
       programs.alejandra.enable = true;
       programs.deadnix.enable = true;
     };
+
+    # Combined formatter: normalize `_: ` → `_: ` then run treefmt.
+    fmtWrapper = nixpkgs.legacyPackages.${system}.writeShellApplication {
+      name = "nixos-fmt";
+      runtimeInputs = [
+        nixpkgs.legacyPackages.${system}.gnused
+        nixpkgs.legacyPackages.${system}.findutils
+        treefmtEval.config.build.wrapper
+      ];
+      text = ''
+        set -euo pipefail
+        root=''${1:-.}
+        # Normalize _: → _:
+        find "$root" -type f -name '*.nix' -exec sed -i -E 's/\{[[:space:]]*\.\.\.[[:space:]]*\}:[[:space:]]*/_: /g' {} +
+        # Run treefmt
+        exec treefmt "$@"
+      '';
+    };
   in {
-    formatter.${system} = treefmtEval.config.build.wrapper;
+    formatter.${system} = fmtWrapper;
 
     nixosConfigurations = {
       ghost = mkHost {
