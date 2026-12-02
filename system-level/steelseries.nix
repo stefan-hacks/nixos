@@ -54,16 +54,16 @@ in {
     # Vendor 0x1038 = SteelSeries (USB), 0x0111 = SteelSeries (Bluetooth).
     services.udev.extraRules = ''
       # SteelSeries HID raw devices (USB)
-      KERNEL=="hidraw*", ATTRS{idVendor}=="1038", TAG+="uaccess"
+      KERNEL=="hidraw*", ATTRS{idVendor}=="1038", MODE="0660", GROUP="input", TAG+="uaccess"
       # SteelSeries HID raw devices (Bluetooth)
-      KERNEL=="hidraw*", KERNELS=="0005:0111:*", TAG+="uaccess"
+      KERNEL=="hidraw*", KERNELS=="0005:0111:*", MODE="0660", GROUP="input", TAG+="uaccess"
       # SteelSeries USB devices
-      SUBSYSTEM=="usb", ATTRS{idVendor}=="1038", TAG+="uaccess"
+      SUBSYSTEM=="usb", ATTRS{idVendor}=="1038", MODE="0660", GROUP="input", TAG+="uaccess"
       # SteelSeries mouse input (for motion/rotation)
-      SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="1038", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
-      SUBSYSTEM=="input", KERNEL=="event*", KERNELS=="0005:0111:*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+      SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="1038", ENV{ID_INPUT_MOUSE}=="1", MODE="0660", GROUP="input", TAG+="uaccess"
+      SUBSYSTEM=="input", KERNEL=="event*", KERNELS=="0005:0111:*", ENV{ID_INPUT_MOUSE}=="1", MODE="0660", GROUP="input", TAG+="uaccess"
       # Virtual uinput (macros and motion playback)
-      KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess"
+      KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", TAG+="uaccess"
     '';
 
     # ── User group ──
