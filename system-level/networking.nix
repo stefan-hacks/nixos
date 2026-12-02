@@ -12,6 +12,11 @@ _: {
 
   services.mullvad-vpn.enable = true;
 
+  # FIX (2026-12-02): systemd 262 can create cyclic transaction orders with
+  # network-online.target when NetworkManager-wait-online is active.
+  # Disabling it avoids the "Transaction order is cyclic" error during switch.
+  systemd.services.NetworkManager-wait-online.enable = false;
+
   # FIX (2026-12-01): Delay mullvad-daemon startup until network is online.
   # mullvad-daemon starts before NetworkManager has fully established connectivity
   # after boot/wake, causing "Cannot reach the API" error spam. The daemon retries
