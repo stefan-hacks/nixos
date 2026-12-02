@@ -15,7 +15,7 @@
       glow
 
       # Syntax-highlighting for code snippets
-      sourceHighlight
+      source-highlight
 
       # Colorized diff alternative
       colordiff
