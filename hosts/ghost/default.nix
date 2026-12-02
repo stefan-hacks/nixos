@@ -26,6 +26,7 @@ _: {
     ../../system-level/theming.nix
     ../../system-level/flatpak.nix
     ../../system-level/nvf.nix
+    ../../system-level/steelseries.nix
 
     # ── Disko (uncomment during initial install only) ──
     # Imports the disko module from nix-community/disko and the declarative
@@ -52,4 +53,7 @@ _: {
   };
 
   system.stateVersion = "26.05";
+
+  # Enable SteelSeries GG for the Apex 3 TKL keyboard
+  hardware.steelseries.enable = true;
 }
