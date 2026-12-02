@@ -15,6 +15,10 @@
       last-folder-path = "/home/stefan-hacks/Documents";
     };
 
+    "org/gnome/portal/filechooser/com.usebottles.bottles" = {
+      last-folder-path = "/home/stefan-hacks/windows_programs";
+    };
+
     "org/gnome/portal/filechooser/firefox" = {
       last-folder-path = "/home/stefan-hacks/Downloads";
     };

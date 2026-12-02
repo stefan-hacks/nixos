@@ -31,7 +31,16 @@
     };
 
     "org/gtk/gtk4/settings/file-chooser" = {
+      date-format = "regular";
+      location-mode = "path-bar";
       show-hidden = true;
+      sidebar-width = 140;
+      sort-column = "name";
+      sort-directories-first = true;
+      sort-order = "ascending";
+      type-format = "category";
+      view-type = "list";
+      window-size = lib.hm.gvariant.mkTuple [869 326];
     };
 
     "org/gtk/settings/file-chooser" = {

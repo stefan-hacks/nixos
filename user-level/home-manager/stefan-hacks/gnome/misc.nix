@@ -49,6 +49,11 @@
       window-size = lib.hm.gvariant.mkTuple [1024 768];
     };
 
+    "org/gnome/login-screen" = {
+      enable-smartcard-authentication = false;
+      enable-switchable-authentication = false;
+    };
+
     "org/gnome/pomodoro/preferences" = {
       enabled-plugins = ["sounds" "dark-theme"];
     };
@@ -64,7 +69,7 @@
     };
 
     "org/gnome/software" = {
-      check-timestamp = lib.hm.gvariant.mkInt64 1796127179;
+      check-timestamp = lib.hm.gvariant.mkInt64 1796219403;
       first-run = false;
       flatpak-purge-timestamp = lib.hm.gvariant.mkInt64 1795222605;
     };
