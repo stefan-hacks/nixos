@@ -25,6 +25,5 @@ _: {
     ];
 
     consoleLogLevel = 0;
-    initrd.verbose = false;
   };
 }
