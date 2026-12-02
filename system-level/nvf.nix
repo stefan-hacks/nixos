@@ -148,7 +148,7 @@
         toml.enable = true;
         xml.enable = true;
         tex.enable = true;
-        docker.enable = true;
+        docker.enable = false;
         env.enable = true;
 
         # Less common languages (disabled by default in maximal)
