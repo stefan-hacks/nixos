@@ -12,7 +12,7 @@
   # Latest release: v0.2.0 (2026-11-20)
   appimage = pkgs.fetchurl {
     url = "https://github.com/TheWoomy27/steelseries-gg-linux/releases/download/v0.2.0/SteelSeries_GG-0.2.0-x86_64.AppImage";
-    hash = "sha256-e2d45206bf7f13b4108d02f3f97387325a0dc276886f650e50c1ee5350b3510c";
+    sha256 = "e2d45206bf7f13b4108d02f3f97387325a0dc276886f650e50c1ee5350b3510c";
   };
 
   # Wrapper that runs the AppImage through appimage-run
