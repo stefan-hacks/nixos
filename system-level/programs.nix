@@ -1,6 +1,8 @@
 # System-wide program configuration
 {pkgs, ...}: {
   programs = {
+    firefox.enable = true;
+
     gpaste.enable = true;
 
     # fzf — enable bash fuzzy completion and keybindings
