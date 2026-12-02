@@ -358,11 +358,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796224243,
-        "narHash": "sha256-spszfEjVszcVt80O9Ac1DKkOa6a+DlmAqUkUr7K4gAQ=",
+        "lastModified": 1796225391,
+        "narHash": "sha256-txhQma57xRK5gQsiPO503jedpLbnzPAmrKy0Hl/r5fI=",
         "owner": "stefan-hacks",
         "repo": "steelseries-gg-linux",
-        "rev": "a901956b7066f1b5727dbf365c189158e419f5e8",
+        "rev": "57e0e55fac0a1a00aee47d6ab3be959367f2ccb5",
         "type": "github"
       },
       "original": {

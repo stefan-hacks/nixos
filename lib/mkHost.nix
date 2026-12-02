@@ -21,6 +21,7 @@ in
     };
 
     modules = [
+      {nixpkgs.hostPlatform = system;}
       hostPath
       home-manager.nixosModules.home-manager
       {

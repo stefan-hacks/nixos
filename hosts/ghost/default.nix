@@ -1,4 +1,4 @@
-{inputs, ...}: {
+_: {
   imports = [
     ./hardware-configuration.nix
     ../../lib/base-system.nix
@@ -26,7 +26,7 @@
     ../../system-level/theming.nix
     ../../system-level/flatpak.nix
     ../../system-level/nvf.nix
-    inputs.steelseries-gg-linux.nixosModules.default
+    ../../system-level/steelseries.nix
 
     # ── Disko (uncomment during initial install only) ──
     # Imports the disko module from nix-community/disko and the declarative
@@ -55,8 +55,5 @@
   system.stateVersion = "26.05";
 
   # SteelSeries GG for Linux (Engine, Sonar, Moments, Prism, GameSense)
-  programs.steelseries-gg-linux = {
-    enable = true;
-    users = ["stefan-hacks"];
-  };
+  hardware.steelseries.enable = true;
 }
