@@ -15,6 +15,12 @@
       window-width = 861;
     };
 
+    "org/gnome/calendar" = {
+      active-view = "week";
+      window-maximized = true;
+      window-size = lib.hm.gvariant.mkTuple [768 600];
+    };
+
     "org/gnome/desktop/break-reminders/eyesight" = {
       play-sound = true;
     };
@@ -35,7 +41,7 @@
     "org/gnome/desktop/screensaver" = {
       color-shading-type = "solid";
       picture-options = "zoom";
-      picture-uri = "file:///home/stefan-hacks/.local/share/backgrounds/2026-11-20-13-18-47-wallpaper36.png";
+      picture-uri = "file:///home/stefan-hacks/.local/share/backgrounds/2026-12-03-13-09-47-wallpaper36.png";
       primary-color = "#000000000000";
       secondary-color = "#000000000000";
     };
@@ -69,7 +75,7 @@
     };
 
     "org/gnome/software" = {
-      check-timestamp = lib.hm.gvariant.mkInt64 1796219403;
+      check-timestamp = lib.hm.gvariant.mkInt64 1796303669;
       first-run = false;
       flatpak-purge-timestamp = lib.hm.gvariant.mkInt64 1795222605;
     };

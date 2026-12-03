@@ -5,14 +5,14 @@
     "org/gnome/desktop/background" = {
       color-shading-type = "solid";
       picture-options = "zoom";
-      picture-uri = "file:///home/stefan-hacks/.local/share/backgrounds/2026-11-20-13-18-47-wallpaper36.png";
-      picture-uri-dark = "file:///home/stefan-hacks/.local/share/backgrounds/2026-11-20-13-18-47-wallpaper36.png";
+      picture-uri = "file:///home/stefan-hacks/.local/share/backgrounds/2026-12-03-13-09-47-wallpaper36.png";
+      picture-uri-dark = "file:///home/stefan-hacks/.local/share/backgrounds/2026-12-03-13-09-47-wallpaper36.png";
       primary-color = "#000000000000";
       secondary-color = "#000000000000";
     };
 
     "org/gnome/desktop/interface" = {
-      accent-color = "slate";
+      accent-color = "blue";
       color-scheme = "prefer-dark";
       document-font-name = "JetBrainsMono Nerd Font Thin 12";
       font-name = "JetBrainsMono Nerd Font Thin 11";
