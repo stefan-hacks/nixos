@@ -11,17 +11,20 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = ["xhci_pci" "thunderbolt" "vmd" "nvme" "usbhid" "usb_storage" "sd_mod"];
-  boot.initrd.kernelModules = [];
-  boot.kernelModules = ["kvm-intel"];
-  boot.extraModulePackages = [];
+  boot = {
+    initrd = {
+      availableKernelModules = ["xhci_pci" "thunderbolt" "vmd" "nvme" "usbhid" "usb_storage" "sd_mod"];
+      kernelModules = [];
+      luks.devices."luks-1c4a048e-611a-4b00-a010-8d7ed256deca".device = "/dev/disk/by-uuid/1c4a048e-611a-4b00-a010-8d7ed256deca";
+    };
+    kernelModules = ["kvm-intel"];
+    extraModulePackages = [];
+  };
 
   fileSystems."/" = {
     device = "/dev/mapper/luks-1c4a048e-611a-4b00-a010-8d7ed256deca";
     fsType = "ext4";
   };
-
-  boot.initrd.luks.devices."luks-1c4a048e-611a-4b00-a010-8d7ed256deca".device = "/dev/disk/by-uuid/1c4a048e-611a-4b00-a010-8d7ed256deca";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/CB76-A49C";
