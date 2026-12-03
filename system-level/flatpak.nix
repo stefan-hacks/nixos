@@ -67,7 +67,7 @@
 
     # ── Auto-updates ──
     # Update flatpaks automatically on a weekly cadence.  This is the main
-    # reason to use flatpaks: versions newer than nixos-26.05 stable.
+    # reason to use flatpaks: versions newer than nixos-26.11 stable.
     update.auto = {
       enable = true;
       onCalendar = "weekly";
