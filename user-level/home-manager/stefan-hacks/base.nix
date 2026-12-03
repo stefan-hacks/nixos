@@ -20,7 +20,7 @@
   home = {
     username = "stefan-hacks";
     homeDirectory = "/home/stefan-hacks";
-    stateVersion = "26.05";
+    stateVersion = "26.11";
 
     sessionPath = [
       "${config.home.homeDirectory}/.local/bin"
