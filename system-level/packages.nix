@@ -33,6 +33,7 @@
     lynis
     dysk
     alsa-tools
+    gnome-firmware
 
     ###########################################################################
     # Shell Utilities
