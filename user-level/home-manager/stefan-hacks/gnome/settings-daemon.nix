@@ -20,7 +20,7 @@
     };
 
     "org/gnome/portal/filechooser/firefox" = {
-      last-folder-path = "/home/stefan-hacks/Downloads";
+      last-folder-path = "/home/stefan-hacks/.config/nixos/assets/wallpapers";
     };
 
     "org/gnome/portal/filechooser/hermes" = {
