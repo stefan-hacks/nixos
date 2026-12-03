@@ -41,8 +41,8 @@ _: {
 
   boot = {
     # LUKS encrypted root
-    initrd.luks.devices."cryptroot" = {
-      device = "/dev/disk/by-uuid/88885349-8ff1-433e-82d6-5d62717c1cac";
+    initrd.luks.devices."luks-c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce" = {
+      device = "/dev/disk/by-uuid/c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce";
       allowDiscards = true;
     };
 
