@@ -7,6 +7,8 @@
       enable = true;
       dockerCompat = true; # `docker` → `podman` alias
       defaultNetwork.settings.dns_enabled = true; # DNS for inter-container comms
+      # 26.11+: Podman 6 uses nftables unconditionally; explicitly allow DNS traffic.
+      dns.enable = true;
     };
 
     containers.enable = true;
