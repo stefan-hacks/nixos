@@ -383,11 +383,11 @@ If you already have a working NixOS system and just want the user dotfiles:
 | `locale.nix` | Timezone, locale, keymap |
 | `logging.nix` | Journald settings |
 | `maintenance.nix` | Flake-based auto-upgrade, GC |
-| `networking.nix` | NetworkManager + systemd ordering fixes |
+| `networking.nix` | NetworkManager + Mullvad VPN (daemon + GUI) + systemd ordering fixes |
 | `nix-settings.nix` | Nix daemon config, flakes, registry pinning, nixPath |
 | `nvf.nix` | Declarative Neovim (LSP, DAP, treesitter) |
 | `packages.nix` | System-wide packages + nix tooling |
-| `podman.nix` | Declarative OCI containers (Debian @ :2222, Rocky @ :2223) |
+| `podman.nix` | Declarative OCI containers (Debian @ :2222, Rocky @ :2223). Podman 6+ DNS explicitly enabled. |
 | `printing.nix` | CUPS |
 | `programs.nix` | fzf, mtr, gnupg agent |
 | `sensors.nix` | OpenRGB + OpenTabletDriver |
@@ -465,12 +465,14 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 | `nvf` | `github:NotAShelf/nvf` | Declarative Neovim |
 | `nixdatifier` | `github:Muddyblack/nixdatifier` | NixOS desktop widget |
 | `nix-graph` | `github:AlexAntonik/nix-graph` | Interactive dependency graph TUI |
-| `nix-flatpak` | `github:gmodena/nix-flatpak/?ref=latest` | Declarative system-wide flatpaks |
+| `nix-flatpak` | `github:gmodena/nix-flatpak/latest` | Declarative system-wide flatpaks |
 | `vellum` | `github:blackhat-7/vellum.nvim` | Extra nvim plugin (non-flake) |
 | `kitty-scrollback` | `github:mikesmithgh/kitty-scrollback.nvim/v8.0.0` | Kitty scrollback plugin (non-flake) |
 | `pure-vim` | `github:stefan-hacks/pure-vim` | Declarative Vim configuration |
 | `por-cli` | `github:stefan-hacks/por-cli` | Terminal video search & playback |
 | `gnome-island` | `github:stefan-hacks/gnome-island` | GNOME theme sync for kitty |
+
+> **Deduplication:** All inputs that depend on `nixpkgs` or `home-manager` use `inputs.<name>.follows = "nixpkgs"` / `follows = "home-manager"` so the lock file contains a single copy of each.
 
 ---
 
@@ -683,6 +685,8 @@ systemd.timers.fwupd-refresh.enable = false;
 | systemd 262 cyclic transaction with NetworkManager | `NetworkManager-wait-online` disabled | `system-level/networking.nix` |
 | GHC 9.12 breaks `language-docker` → `hadolint` | `docker.enable = false` in nvf | `system-level/nvf.nix` |
 | NixOS 26.11 removes scripted stage 1 | `boot.initrd.verbose` removed | `system-level/boot.nix` |
+| Mullvad GUI package split from daemon (26.11) | Use `services.mullvad-vpn.gui.enable` | `system-level/networking.nix` |
+| Podman 6 drops iptables for nftables (26.11) | `virtualisation.podman.dns.enable = true` | `system-level/podman.nix` |
 
 ---
 

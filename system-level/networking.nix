@@ -10,7 +10,11 @@ _: {
     openFirewall = true;
   };
 
-  services.mullvad-vpn.enable = true;
+  services.mullvad-vpn = {
+    enable = true;
+    # 26.11+: GUI is a separate toggle; pkgs.mullvad-vpn no longer ships the daemon.
+    gui.enable = true;
+  };
 
   # FIX (2026-12-02): systemd 262 cyclic transaction order with network-online.target.
   # Disabling NetworkManager-wait-online avoids the cycle during switch-to-configuration.

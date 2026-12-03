@@ -16,6 +16,7 @@
 
     pure-vim = {
       url = "github:stefan-hacks/pure-vim";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nvf = {
@@ -34,7 +35,7 @@
     };
 
     nix-flatpak = {
-      url = "github:gmodena/nix-flatpak/?ref=latest";
+      url = "github:gmodena/nix-flatpak/latest";
     };
 
     vellum = {
@@ -45,6 +46,7 @@
     por-cli = {
       url = "github:stefan-hacks/por-cli";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
 
     gnome-island = {
