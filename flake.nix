@@ -150,7 +150,7 @@
         cp -r ${./.} src
         chmod -R +w src
         cd src
-        deadnix --fail .
+        deadnix --no-lambda-pattern-names --fail .
         touch $out
       '';
   };
