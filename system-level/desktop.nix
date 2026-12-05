@@ -17,7 +17,6 @@
   environment.systemPackages = with pkgs.gnomeExtensions; [
     appindicator
     blur-my-shell
-    clipboard-indicator
     quake-terminal
     steal-my-focus-window
     user-themes
