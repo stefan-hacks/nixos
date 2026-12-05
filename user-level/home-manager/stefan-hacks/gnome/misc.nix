@@ -55,6 +55,11 @@
       window-size = lib.hm.gvariant.mkTuple [1024 768];
     };
 
+    "org/gnome/firmware" = {
+      device-id-last = "d9e178e953435561155398d560a3e814d4f298d0";
+      report-device-list-timestamp = lib.hm.gvariant.mkInt64 1796313645;
+    };
+
     "org/gnome/login-screen" = {
       enable-smartcard-authentication = false;
       enable-switchable-authentication = false;
@@ -75,9 +80,9 @@
     };
 
     "org/gnome/software" = {
-      check-timestamp = lib.hm.gvariant.mkInt64 1796303669;
+      check-timestamp = lib.hm.gvariant.mkInt64 1796404345;
       first-run = false;
-      flatpak-purge-timestamp = lib.hm.gvariant.mkInt64 1795222605;
+      flatpak-purge-timestamp = lib.hm.gvariant.mkInt64 1796464200;
     };
   };
 }
