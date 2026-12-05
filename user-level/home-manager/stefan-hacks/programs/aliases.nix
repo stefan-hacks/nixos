@@ -172,7 +172,7 @@
     nfm = "nix flake metadata";
     nfs = "nix flake show";
     nfu = "nix flake update";
-    nfmt = "nix fmt";
+    nfmt = "nix fmt && bash .git/hooks/pre-commit";
     nlint = "statix check";
     nfix = "statix fix";
     ndead = "deadnix";
