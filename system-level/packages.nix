@@ -34,7 +34,6 @@
     dysk
     alsa-tools
     gnome-firmware
-    gpaste
 
     ###########################################################################
     # Shell Utilities
