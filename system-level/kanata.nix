@@ -152,9 +152,9 @@
             ;; \ key: tap=\, hold=|
             pi (tap-hold $tap-time $hold-time \ S-\)
             ;; A key: tap=a, hold=Ctrl+A (select all)
-            aa (tap-hold $tap-time $hold-time a lsft)
+            aa (tap-hold $tap-time $hold-time a C-a)
             ;; ; key: tap=;, hold=:
-            se (tap-hold $tap-time $hold-time ; rsft)
+            se (tap-hold $tap-time $hold-time ; :)
             ;; ' key: tap=', hold="
             ap (tap-hold $tap-time $hold-time ' S-')
 
