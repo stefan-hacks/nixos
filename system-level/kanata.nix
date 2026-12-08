@@ -154,7 +154,7 @@
             ;; A key: tap=a, hold=Ctrl+A (select all)
             aa (tap-hold $tap-time $hold-time a C-a)
             ;; ; key: tap=;, hold=:
-            se (tap-hold $tap-time $hold-time ; :)
+            se (tap-hold $tap-time $hold-time ; S-;)
             ;; ' key: tap=', hold="
             ap (tap-hold $tap-time $hold-time ' S-')
 
