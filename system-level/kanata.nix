@@ -43,6 +43,7 @@
             dd (tap-hold $tap-time $hold-time d lalt)
             ;; F key: tap=f, hold=Left Ctrl
             ff (tap-hold $tap-time $hold-time f lctl)
+            gg (tap-hold $tap-time $hold-time g grv)
             ;; H key: tap=h, hold=Shift+` (GNOME Activities overview shortcut)
             hh (tap-hold $tap-time $hold-time h S-grv)
             ;; J key: tap=j, hold=Right Ctrl
@@ -258,7 +259,7 @@
             caps @qtd @pum @dsb @isb @mut @vdn @vup @mic @psc @lts f11  f12
             @gm  @1m  @2m  @3m  @4m  @5m  @6m  @7m  @8m  @9m  @0m  @mi  @pl  bspc
             tab  @qq  @ww  e    @rr  @tt  @yy  @uu  @ii  @oo  p    @so  @sc  @pi
-            esc  @aa  @ss  @dd  @ff  g    @hh  @jj  @kk  @ll  @se  @ap  ret
+            esc  @aa  @ss  @dd  @ff  @gg    @hh  @jj  @kk  @ll  @se  @ap  ret
             lsft @zz  @xx  @cc  @vv  b    n    m    @co  @fu  @fs  rsft
             @l4  @l3  @la           @l2             @ra  @l5    rctl
           )
