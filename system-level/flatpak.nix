@@ -52,6 +52,7 @@
       "io.gitlab.adhami3310.Impression"
       "net.nokyan.Resources"
       "com.github.tchx84.Flatseal"
+      "io.github.v81d.Wattage"
 
       # ── Email / PIM ──
       "org.gnome.Evolution"
