@@ -15,7 +15,7 @@
     c = "clear";
     e = "exit";
     v = "vim";
-    k = "kitten";
+    kssh = "kitten ";
     nv = "nvim";
     src = "source ~/.bashrc";
     lg = "lazygit";
