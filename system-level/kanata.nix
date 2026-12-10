@@ -5,6 +5,10 @@
     keyboards = {
       kanata = {
         config = ''
+          (defcfg
+            process-unmapped-keys yes
+          )
+
           ;; Variables
           (defvar
            tap-time 200

@@ -18,9 +18,6 @@ _: {
 
       # Log SSH key file access.
       "-w /etc/ssh/ -p wa -k ssh-key-access"
-
-      # Log all authentication attempts.
-      "-w /var/log/auth.log -p wa -k auth-log-access"
     ];
   };
 }

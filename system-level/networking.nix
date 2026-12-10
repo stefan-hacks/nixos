@@ -4,16 +4,25 @@ _: {
   networking.networkmanager.enable = true;
 
   # Avahi — network printing & file sharing, local discovery, local hostname resolution
-  services.avahi = {
-    enable = true;
-    nssmdns4 = true; # Automatically installs and configures nss-mdns for IPv4
-    openFirewall = true;
-  };
+  # Disable mDNS/LLMNR in systemd-resolved to avoid conflict with avahi-daemon.
+  # Avahi already handles local name resolution; having both causes port 5353 fights.
+  services = {
+    avahi = {
+      enable = true;
+      nssmdns4 = true; # Automatically installs and configures nss-mdns for IPv4
+      openFirewall = true;
+    };
 
-  services.mullvad-vpn = {
-    enable = true;
-    # 26.11+: GUI is a separate toggle; pkgs.mullvad-vpn no longer ships the daemon.
-    gui.enable = true;
+    mullvad-vpn = {
+      enable = true;
+      # 26.11+: GUI is a separate toggle; pkgs.mullvad-vpn no longer ships the daemon.
+      gui.enable = true;
+    };
+
+    resolved.settings.Resolve = {
+      LLMNR = "no";
+      MulticastDNS = "no";
+    };
   };
 
   # FIX (2026-12-02): systemd 262 cyclic transaction order with network-online.target.
