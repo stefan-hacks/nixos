@@ -22,6 +22,7 @@ _: {
       "systemd.show_status=auto" # Only show status on error
       "rd.systemd.show_status=auto" # Same for initrd
       "vt.global_cursor_default=0" # Hide blinking cursor
+      "mem_sleep_default=deep" # Force S3 sleep instead of s2idle (prevents overnight battery drain)
     ];
 
     consoleLogLevel = 0;
