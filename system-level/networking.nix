@@ -3,6 +3,14 @@ _: {
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
+  # Explicit DNS servers — don't rely solely on router DNS which can fail.
+  # systemd-resolved uses these as global DNS; per-link router DNS is still
+  # consulted for local domains (.lan) thanks to resolved's smart routing.
+  networking.nameservers = [
+    "1.1.1.1"   # Cloudflare
+    "9.9.9.9"   # Quad9
+  ];
+
   # Avahi — network printing & file sharing, local discovery, local hostname resolution
   # Disable mDNS/LLMNR in systemd-resolved to avoid conflict with avahi-daemon.
   # Avahi already handles local name resolution; having both causes port 5353 fights.
@@ -19,9 +27,17 @@ _: {
       gui.enable = true;
     };
 
-    resolved.settings.Resolve = {
-      LLMNR = "no";
-      MulticastDNS = "no";
+    resolved = {
+      enable = true;
+      fallbackDns = [
+        "1.1.1.1" "1.0.0.1"
+        "8.8.8.8" "8.8.4.4"
+        "9.9.9.9" "149.112.112.112"
+      ];
+      settings.Resolve = {
+        LLMNR = "no";
+        MulticastDNS = "no";
+      };
     };
   };
 
