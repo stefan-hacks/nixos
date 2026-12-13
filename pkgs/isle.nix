@@ -30,12 +30,6 @@ rustPlatform.buildRustPackage {
     lockFile = "${src}/Cargo.lock";
   };
 
-  # Only build the three binary crates from the workspace.
-  cargoBuildFlags = [
-    "-p" "isle-daemon"
-    "-p" "isle-shelf"
-    "-p" "isle-whisper"
-  ];
   doCheck = false;
 
   nativeBuildInputs = [
@@ -64,25 +58,36 @@ rustPlatform.buildRustPackage {
   # Wrap only isle-shelf (GTK); isled/isle-whisper stay plain.
   dontWrapGApps = true;
 
-  # aws-lc-sys needs to build from source in the Nix sandbox;
-  # export these after preBuild so buildRustPackage hooks don't override them.
-  preBuild = ''
+  # Do not run cargo install (we handle installation manually).
+  doInstallCargoBinaries = false;
+
+  buildPhase = ''
+    runHook preBuild
     export AWS_LC_SYS_USE_SYSTEM=0
     export AWS_LC_SYS_CMAKE_BUILDER=1
+    cargo build --release --locked -p isle-daemon -p isle-shelf -p isle-whisper
+    runHook postBuild
   '';
 
-  postInstall = ''
-    uuid=isle@zickrian.github.io
-    ext=$out/share/gnome-shell/extensions/$uuid
+  installPhase = ''
+    runHook preInstall
 
-    # GNOME Shell extension (+ compiled settings schema)
-    mkdir -p "$ext"
-    cp -r gnome-extension/. "$ext"/
-    glib-compile-schemas "$ext/schemas"
+    mkdir -p $out/bin
+    install -Dm755 -t $out/bin \
+      target/release/isled \
+      target/release/isle-shelf \
+      target/release/isle-whisper
 
     # Helper scripts install.sh puts in ~/.local/bin
     install -Dm755 scripts/setup-voice.sh    $out/bin/isle-setup-voice
     install -Dm755 scripts/isle-charge-limit $out/bin/isle-charge-limit
+
+    # GNOME Shell extension (+ compiled settings schema)
+    uuid=isle@zickrian.github.io
+    ext=$out/share/gnome-shell/extensions/$uuid
+    mkdir -p "$ext"
+    cp -r gnome-extension/. "$ext"/
+    glib-compile-schemas "$ext/schemas"
 
     # D-Bus activation + systemd user unit: @BINDIR@ -> $out/bin
     for f in io.github.zickrian.isle.Daemon.service \
@@ -98,6 +103,8 @@ rustPlatform.buildRustPackage {
     install -Dm644 data/fonts/Inter-LICENSE.txt  $out/share/fonts/truetype/isle/Inter-LICENSE.txt
 
     install -Dm644 README.md $out/share/doc/isle/README.md
+
+    runHook postInstall
   '';
 
   postFixup = ''
