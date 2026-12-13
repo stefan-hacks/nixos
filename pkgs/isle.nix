@@ -90,11 +90,14 @@ rustPlatform.buildRustPackage {
     glib-compile-schemas "$ext/schemas"
 
     # D-Bus activation + systemd user unit: @BINDIR@ -> $out/bin
+    mkdir -p $out/share/dbus-1/services
     for f in io.github.zickrian.isle.Daemon.service \
              io.github.zickrian.isle.ShelfWindow.service; do
       substitute data/$f $out/share/dbus-1/services/$f \
         --subst-var-by BINDIR "$out/bin"
     done
+
+    mkdir -p $out/lib/systemd/user
     substitute data/isled.service $out/lib/systemd/user/isled.service \
       --subst-var-by BINDIR "$out/bin"
 
