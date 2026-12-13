@@ -34,7 +34,7 @@ jobs:
         uses: cachix/cachix-action@v14
         with:
           name: stefan-hacks
-          cachixAuthToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build ${{ matrix.host }}
         run: |
