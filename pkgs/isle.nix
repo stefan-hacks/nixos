@@ -15,7 +15,6 @@
   vulkan-headers,
   vulkan-loader,
   shaderc,
-  rustPlatform,
   curl,
   coreutils,
   gnugrep,
