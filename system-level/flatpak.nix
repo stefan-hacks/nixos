@@ -44,7 +44,6 @@
       "org.nickvision.tubeconverter" # Parabolic
       "org.soundconverter.SoundConverter"
       "com.rafaelmardojai.Blanket"
-      "com.github.wwmm.easyeffects"
 
       # ── Utilities ──
       "org.qbittorrent.qBittorrent"
