@@ -15,7 +15,6 @@
     ./programs/nixdatifier.nix
     ./programs/color-profiles.nix
     ./programs/tailspin.nix
-    ./programs/easyeffects
     ./programs/isle.nix
   ];
 
