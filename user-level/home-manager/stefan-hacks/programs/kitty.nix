@@ -196,14 +196,8 @@ in {
       enable_audio_bell = "no";
     };
 
-    # Extra Kitty config (verbatim) — themes + key mappings + kittens
+    # Extra Kitty config (verbatim) — key mappings + kittens
     extraConfig = ''
-      # ═══════════════════════════════════════════════════════════════════════════
-      # THEME — managed dynamically by gnome-island extension; do not hard-code.
-      # The extension writes the matched theme to gnome-island-theme.conf.
-      # ═══════════════════════════════════════════════════════════════════════════
-      include ~/.config/kitty/gnome-island-theme.conf
-
       # ═══════════════════════════════════════════════════════════════════════════
       # KEYBINDINGS
       # ═══════════════════════════════════════════════════════════════════════════
@@ -386,10 +380,5 @@ in {
     "kitty/light-theme.auto.conf".text = lightTheme;
     "kitty/no-preference-theme.auto.conf".text = lightTheme;
     "kitty/kitty_scrollback_nvim.py".text = kittyScrollbackNvimPy;
-    # Full kitty themes collection for gnome-island auto-theme.
-    "kitty/themes".source = "${pkgs.kitty-themes}/share/kitty-themes/themes";
-    # Initial empty dynamic theme file — the gnome-island extension overwrites this
-    # at runtime with an `include` pointing to the matched theme.
-    "kitty/gnome-island-theme.conf".text = "# Placeholder — replaced by gnome-island auto-theme.\n";
   };
 }
