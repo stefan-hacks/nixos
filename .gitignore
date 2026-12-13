@@ -24,3 +24,7 @@ secrets/*.yaml
 # IDE
 .idea/
 .vscode/
+
+# nix-my-gnome generated files containing personal data (email addresses, calendar data)
+# These are generated locally from dconf dumps; do not commit.
+user-level/home-manager/stefan-hacks/gnome/evolution.nix
