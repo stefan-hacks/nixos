@@ -19,14 +19,6 @@
         "@wheel"
       ];
 
-      substituters = [
-        "https://stefan-hacks.cachix.org"
-      ];
-
-      trusted-public-keys = [
-        "stefan-hacks.cachix.org-1:s/QqMWZxAatMwGIhkUvkvy6e9LLDaPkFyScWr/f9Pec="
-      ];
-
       # Enable nix-command and flakes experimental features globally.
       # Even without flakes as the primary workflow, these are required by
       # modern tooling (nix search, nix-shell, nh, etc.).
@@ -34,6 +26,7 @@
         "nix-command"
         "flakes"
       ];
+
       # Cachix binary cache for faster builds
       substituters = [
         "https://cache.nixos.org"
