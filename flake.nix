@@ -74,7 +74,10 @@
     treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
       projectRootFile = "flake.nix";
       programs.alejandra.enable = true;
-      programs.deadnix.enable = true;
+      programs.deadnix = {
+        enable = true;
+        no-lambda-pattern-names = true;
+      };
     };
 
     # Combined formatter: normalize `_: ` → `_: ` then run treefmt.

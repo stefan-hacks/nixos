@@ -21,7 +21,6 @@
   gnused,
   findutils,
 }:
-
 rustPlatform.buildRustPackage {
   pname = "isle";
   inherit version src;
@@ -113,14 +112,14 @@ rustPlatform.buildRustPackage {
   postFixup = ''
     wrapGApp $out/bin/isle-shelf
     wrapProgram $out/bin/isle-setup-voice \
-      --prefix PATH : ${lib.makeBinPath [ curl coreutils gnugrep gnused findutils ]}
+      --prefix PATH : ${lib.makeBinPath [curl coreutils gnugrep gnused findutils]}
   '';
 
   meta = {
     description = "A notch-style island for the GNOME Shell top bar";
     homepage = "https://github.com/zickrian/isle";
     license = lib.licenses.gpl3Plus;
-    platforms = [ "x86_64-linux" ];
+    platforms = ["x86_64-linux"];
     mainProgram = "isled";
   };
 }

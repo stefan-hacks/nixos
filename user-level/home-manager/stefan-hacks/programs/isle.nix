@@ -1,11 +1,13 @@
-{ config, lib, pkgs, ... }:
-
-let
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
   cfg = config.programs.isle;
   uuid = "isle@zickrian.github.io";
   share = "${cfg.package}/share";
-in
-{
+in {
   options.programs.isle = {
     enable = lib.mkEnableOption "Isle, a notch-style island for GNOME";
 
@@ -27,27 +29,24 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ cfg.package ];
+    home.packages = [cfg.package];
 
     # Same places upstream's install.sh writes to, but as store symlinks.
     xdg.dataFile = {
       "gnome-shell/extensions/${uuid}".source = "${share}/gnome-shell/extensions/${uuid}";
-      "dbus-1/services/io.github.zickrian.isle.Daemon.service".source =
-        "${share}/dbus-1/services/io.github.zickrian.isle.Daemon.service";
-      "dbus-1/services/io.github.zickrian.isle.ShelfWindow.service".source =
-        "${share}/dbus-1/services/io.github.zickrian.isle.ShelfWindow.service";
-      "fonts/isle/InterVariable.ttf".source =
-        "${share}/fonts/truetype/isle/InterVariable.ttf";
+      "dbus-1/services/io.github.zickrian.isle.Daemon.service".source = "${share}/dbus-1/services/io.github.zickrian.isle.Daemon.service";
+      "dbus-1/services/io.github.zickrian.isle.ShelfWindow.service".source = "${share}/dbus-1/services/io.github.zickrian.isle.ShelfWindow.service";
+      "fonts/isle/InterVariable.ttf".source = "${share}/fonts/truetype/isle/InterVariable.ttf";
     };
 
     home.file = lib.mkIf cfg.linkIntoLocalBin (
       lib.listToAttrs (
         map
-          (n: {
-            name = ".local/bin/${n}";
-            value.source = "${cfg.package}/bin/${n}";
-          })
-          [ "isled" "isle-shelf" "isle-whisper" "isle-setup-voice" "isle-charge-limit" ]
+        (n: {
+          name = ".local/bin/${n}";
+          value.source = "${cfg.package}/bin/${n}";
+        })
+        ["isled" "isle-shelf" "isle-whisper" "isle-setup-voice" "isle-charge-limit"]
       )
     );
 
@@ -55,14 +54,14 @@ in
     systemd.user.services.isled = {
       Unit = {
         Description = "Isle daemon";
-        PartOf = [ "graphical-session.target" ];
+        PartOf = ["graphical-session.target"];
       };
       Service = {
         ExecStart = "${cfg.package}/bin/isled";
         Restart = "on-failure";
       };
       Install = {
-        WantedBy = [ "graphical-session.target" ];
+        WantedBy = ["graphical-session.target"];
       };
     };
 
