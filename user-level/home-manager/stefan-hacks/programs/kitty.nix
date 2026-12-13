@@ -1,6 +1,6 @@
 # kitty.nix — Home Manager kitty terminal configuration
 # Includes kitty-scrollback.nvim integration and themes from kitty-themes.
-{pkgs, ...}: let
+{lib, ...}: let
   # Catppuccin-Mocha theme (dark)
   darkTheme = ''
     # vim:ft=kitty
