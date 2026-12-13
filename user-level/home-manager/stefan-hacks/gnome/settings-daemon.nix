@@ -35,6 +35,10 @@
       last-folder-path = "/home/stefan-hacks/workspace";
     };
 
+    "org/gnome/portal/filechooser/net.donnybeelo.Convey" = {
+      last-folder-path = "/home/stefan-hacks/Documents/Resume";
+    };
+
     "org/gnome/portal/filechooser/org.chromium.Chromium" = {
       last-folder-path = "/home/stefan-hacks/Downloads/docs";
     };

@@ -19,6 +19,7 @@
       gtk-theme = "Adwaita-dark";
       monospace-font-name = "JetBrainsMono Nerd Font 11";
       show-battery-percentage = true;
+      toolkit-accessibility = false;
     };
 
     "org/gnome/desktop/session" = {
@@ -41,6 +42,11 @@
       type-format = "category";
       view-type = "list";
       window-size = lib.hm.gvariant.mkTuple [869 326];
+    };
+
+    "org/gtk/settings/color-chooser" = {
+      custom-colors = [(lib.hm.gvariant.mkTuple [0.2196078431372549 0.74117647058823533 0.97254901960784312 1.0])];
+      selected-color = lib.hm.gvariant.mkTuple [true 0.96470588235294119 0.82745098039215681 0.17647058823529413 1.0];
     };
 
     "org/gtk/settings/file-chooser" = {

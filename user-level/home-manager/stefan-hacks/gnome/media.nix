@@ -17,6 +17,10 @@
       temperature-unit = "centigrade";
     };
 
+    "org/gnome/Showtime/State" = {
+      is-maximized = false;
+    };
+
     "org/gnome/Weather" = {
       locations = [];
       window-height = 512;

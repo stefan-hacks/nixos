@@ -24,8 +24,14 @@
 
     "org/gnome/shell/extensions/blur-my-shell/applications" = {
       blur = false;
+      blur-menus = false;
+      dynamic-opacity = false;
       enable-all = true;
+      opacity = 224;
       pipeline = "pipeline_default";
+      pipeline-auto-mode = true;
+      pipeline-dark = "pipeline_default";
+      pipeline-light = "pipeline_default";
     };
 
     "org/gnome/shell/extensions/blur-my-shell/coverflow-alt-tab" = {
@@ -66,6 +72,16 @@
       pipeline = "pipeline_migrated_dynamic_blur";
     };
 
+    "org/gnome/shell/extensions/clipboard-indicator" = {
+      cache-size = 10;
+      history-size = 20;
+      move-item-first = true;
+      notify-on-copy = true;
+      preview-size = 30;
+      regex-search = true;
+      strip-text = true;
+    };
+
     "org/gnome/shell/extensions/dynamic-music-pill" = {
       edge-margin = 5;
       enable-shadow = false;
@@ -89,6 +105,9 @@
       auto-hide = "off";
       auto-theme-current-bundle = "Cold Steel";
       auto-theme-enabled = true;
+      bot-color = "graphite";
+      bot-shape = "ghost";
+      capture-button = true;
       cava-bars = 64;
       cava-enabled = true;
       cava-height-pct = 48;
@@ -98,16 +117,22 @@
       clock-date = false;
       compact-song-title = true;
       devices-page = true;
+      focus-dnd-declined = lib.hm.gvariant.mkInt64 (-1);
       focus-dnd-owned = false;
       glass-tint = 100;
+      home-cards = ["notifications" "focus" "reminders" "calendar" "music" "devices" "system"];
       hover-delay = 80;
+      icon-only-tabs = false;
       island-in-top-bar = true;
       island-shape = "notch";
-      island-theme = "gnome";
+      island-theme = "glass";
       keep-gnome-clock = false;
+      lyrics-netease = true;
+      lyrics-online = true;
       lyrics-providers-off = ["musixmatch"];
       mini-bars-cover-color = true;
       preview-settings = true;
+      seekbar-wave = true;
       shortcut-apps = [];
       shortcut-devices = [];
       shortcut-focus = [];
@@ -116,6 +141,8 @@
       shortcut-reminders = [];
       shortcut-shelf = [];
       shortcut-system = [];
+      system-enabled = true;
+      system-network-graph = true;
       top-bar-black-with-windows = false;
       top-bar-clock = "off";
       top-bar-clock-shows = "date";

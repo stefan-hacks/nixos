@@ -15,6 +15,10 @@
       window-width = 861;
     };
 
+    "org/gnome/Snapshot" = {
+      capture-mode = "qr-detection";
+    };
+
     "org/gnome/calendar" = {
       active-view = "week";
       window-maximized = true;
@@ -80,7 +84,7 @@
     };
 
     "org/gnome/software" = {
-      check-timestamp = lib.hm.gvariant.mkInt64 1796404345;
+      check-timestamp = lib.hm.gvariant.mkInt64 1797202515;
       first-run = false;
       flatpak-purge-timestamp = lib.hm.gvariant.mkInt64 1796464200;
     };

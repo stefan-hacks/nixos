@@ -40,14 +40,39 @@
       network-traffic = false;
     };
 
+    "org/virt-manager/virt-manager/vms/047a38575e8d4bdd90957b26de83d74a" = {
+      autoconnect = 1;
+      vm-window-size = lib.hm.gvariant.mkTuple [1280 842];
+    };
+
+    "org/virt-manager/virt-manager/vms/23b48deb91654defa60d4621611d7858" = {
+      autoconnect = 1;
+      vm-window-size = lib.hm.gvariant.mkTuple [1280 870];
+    };
+
     "org/virt-manager/virt-manager/vms/293542393a2a4d11b2fcd126b8df9347" = {
       autoconnect = 1;
       vm-window-size = lib.hm.gvariant.mkTuple [1536 795];
     };
 
+    "org/virt-manager/virt-manager/vms/52434db5ce774fb7ac02fe099209296e" = {
+      autoconnect = 1;
+      vm-window-size = lib.hm.gvariant.mkTuple [1536 795];
+    };
+
+    "org/virt-manager/virt-manager/vms/5c9c6a162f5547adad7650cd75392be4" = {
+      autoconnect = 1;
+      vm-window-size = lib.hm.gvariant.mkTuple [1280 842];
+    };
+
     "org/virt-manager/virt-manager/vms/acb20943c0b746db911832b444b55bb5" = {
       autoconnect = 1;
       vm-window-size = lib.hm.gvariant.mkTuple [1280 842];
+    };
+
+    "org/virt-manager/virt-manager/vms/cf598f764d5b43a38e06517c3625e63f" = {
+      autoconnect = 1;
+      vm-window-size = lib.hm.gvariant.mkTuple [1920 1043];
     };
 
     "org/virt-manager/virt-manager/vms/f2814f7d032e4d48b5db91b3fa5a0e60" = {
