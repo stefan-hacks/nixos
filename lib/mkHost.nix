@@ -22,6 +22,16 @@ in
 
     modules = [
       {nixpkgs.hostPlatform = system;}
+      {
+        nixpkgs.overlays = [
+          (final: _prev: {
+            isle = final.callPackage ../pkgs/isle.nix {
+              src = inputs.isle;
+              version = "1.8.4";
+            };
+          })
+        ];
+      }
       hostPath
       home-manager.nixosModules.home-manager
       {
@@ -35,7 +45,6 @@ in
               inputs.nixdatifier.homeManagerModules.default
               inputs.pure-vim.homeManagerModules.default
               inputs.por-cli.homeManagerModules.default
-              inputs.isle.homeManagerModules.default
               hmUserPath
             ];
           };

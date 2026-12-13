@@ -56,23 +56,20 @@
       }
     },
     "isle": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
+      "flake": false,
       "locked": {
-        "lastModified": 1797195859,
-        "narHash": "sha256-Bgny/MnsviWxTTLUDsFwRDnztyGNVYR7bLo2FfRyPm0=",
-        "path": "/home/stefan-hacks/Projects/isle",
-        "type": "path"
+        "lastModified": 1797180177,
+        "narHash": "sha256-K03Xuaysk4Upw+FFeJV8E0IaX8yM/NaTKbkU5+mTKfU=",
+        "owner": "zickrian",
+        "repo": "isle",
+        "rev": "077918ec29104b83324984d68f42440274063cb6",
+        "type": "github"
       },
       "original": {
-        "path": "/home/stefan-hacks/Projects/isle",
-        "type": "path"
+        "owner": "zickrian",
+        "ref": "v1.8.4",
+        "repo": "isle",
+        "type": "github"
       }
     },
     "kitty-scrollback": {

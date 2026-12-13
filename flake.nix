@@ -54,10 +54,10 @@
       flake = false;
     };
 
+    # Upstream isle — not a flake; pinned at the latest release tag.
     isle = {
-      url = "path:/home/stefan-hacks/Projects/isle";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+      url = "github:zickrian/isle/v1.8.4";
+      flake = false;
     };
   };
 
