@@ -55,6 +55,26 @@
         "type": "github"
       }
     },
+    "isle": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797193555,
+        "narHash": "sha256-SasAgfEEFvv9/qorPIS9S503cHzv8Sjp2pc1atjiA2A=",
+        "path": "/home/stefan-hacks/Projects/isle",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/stefan-hacks/Projects/isle",
+        "type": "path"
+      }
+    },
     "kitty-scrollback": {
       "flake": false,
       "locked": {
@@ -228,6 +248,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "isle": "isle",
         "kitty-scrollback": "kitty-scrollback",
         "nix-flatpak": "nix-flatpak",
         "nix-graph": "nix-graph",
