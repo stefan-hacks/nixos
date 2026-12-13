@@ -76,5 +76,9 @@
 
     # Also update on first activation (e.g. after nixos-rebuild switch)
     update.onActivation = false;
+
+    # ── Overrides ──
+    # Element needs access to the GNOME/libsecret keyring for E2EE key storage.
+    overrides."im.riot.Riot".SessionBusPolicy."org.freedesktop.secrets" = "talk";
   };
 }
