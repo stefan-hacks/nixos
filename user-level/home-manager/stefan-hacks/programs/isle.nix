@@ -40,9 +40,6 @@ in
         "${share}/fonts/truetype/isle/InterVariable.ttf";
     };
 
-    xdg.configFile."systemd/user/isled.service".source =
-      "${cfg.package}/lib/systemd/user/isled.service";
-
     home.file = lib.mkIf cfg.linkIntoLocalBin (
       lib.listToAttrs (
         map
