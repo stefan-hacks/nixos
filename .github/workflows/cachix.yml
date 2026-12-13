@@ -1,0 +1,51 @@
+name: Build and push to Cachix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Allow manual runs from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        host:
+          - ghost
+          - titan
+          - minimal
+          - server
+      fail-fast: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+        with:
+          extra-conf: |
+            accept-flake-config = true
+
+      - name: Setup Cachix
+        uses: cachix/cachix-action@v14
+        with:
+          name: stefan-hacks
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Build ${{ matrix.host }}
+        run: |
+          nix build \
+            --extra-experimental-features 'nix-command flakes' \
+            --print-build-logs \
+            '.#nixosConfigurations."${{ matrix.host }}".config.system.build.toplevel'
+
+      - name: Build devShell
+        if: matrix.host == 'ghost'
+        run: |
+          nix build \
+            --extra-experimental-features 'nix-command flakes' \
+            '.#devShells.x86_64-linux.default'

@@ -68,6 +68,10 @@
   }: let
     system = "x86_64-linux";
 
+    # Cachix binary cache — populated by GitHub Actions CI
+    cachixSubstituter = "https://stefan-hacks.cachix.org";
+    cachixPublicKey = "stefan-hacks.cachix.org-1:s/QqMWZxAatMwGIhkUvkvy6e9LLDaPkFyScWr/f9Pec=";
+
     mkHost = import ./lib/mkHost.nix {inherit inputs nixpkgs home-manager;};
 
     treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
@@ -94,6 +98,12 @@
       '';
     };
   in {
+    # Cachix binary cache configuration — applied when `nix build` runs
+    nixConfig = {
+      extra-substituters = [cachixSubstituter];
+      extra-trusted-public-keys = [cachixPublicKey];
+    };
+
     formatter.${system} = fmtWrapper;
 
     nixosConfigurations = {

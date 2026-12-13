@@ -25,6 +25,15 @@
         "nix-command"
         "flakes"
       ];
+      # Cachix binary cache for faster builds
+      substituters = [
+        "https://cache.nixos.org"
+        "https://stefan-hacks.cachix.org"
+      ];
+      trusted-public-keys = [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "stefan-hacks.cachix.org-1:s/QqMWZxAatMwGIhkUvkvy6e9LLDaPkFyScWr/f9Pec="
+      ];
     };
 
     gc = {
