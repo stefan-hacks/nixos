@@ -79,6 +79,9 @@
 
     # ── Overrides ──
     # Element needs access to the GNOME/libsecret keyring for E2EE key storage.
-    overrides."im.riot.Riot".SessionBusPolicy."org.freedesktop.secrets" = "talk";
+    # NOTE: Flatpak override files require "Session Bus Policy" (with spaces),
+    # not "SessionBusPolicy". nix-flatpak writes the attr key directly as the
+    # INI section name, so we must quote the spaced key.
+    overrides."im.riot.Riot"."Session Bus Policy"."org.freedesktop.secrets" = "talk";
   };
 }
