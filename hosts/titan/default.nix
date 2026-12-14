@@ -3,15 +3,6 @@
     ./hardware-configuration.nix
     ./sensors.nix
     ../../lib/profiles/desktop.nix
-
-    # ── Disko (uncomment during initial install only) ──
-    # Imports the disko module from nix-community/disko and the declarative
-    # disk layout for this host.  Remove/comment these lines after the first
-    # install — the generated hardware-configuration.nix already contains the
-    # fileSystems and swapDevices that NixOS needs for day-to-day rebuilds.
-    #
-    # inputs.disko.nixosModules.default
-    # ./disko-config.nix
   ];
 
   networking.hostName = "titan";

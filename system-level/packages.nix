@@ -27,7 +27,6 @@
     unzip
     zip
     p7zip
-    evil-helix
     hw-probe
     less
     dysk
@@ -109,7 +108,6 @@
     gitleaks
     git-lfs
     delta
-    gh
     lazygit
     git-filter-repo
 
@@ -173,21 +171,18 @@
     # Nix Ecosystem
     ###########################################################################
     nh
-    nix-output-monitor
     inputs.nix-graph.packages.${pkgs.stdenv.hostPlatform.system}.default
     nix-index
     nix-tree
     nix-du
     nix-diff
     nix-init
-    nixpkgs-fmt
     nixos-generators
     nix-top
     cached-nix-shell
     comma
     nix-fast-build
     nix-update
-    nvd
     nil
 
     ###########################################################################
