@@ -45,12 +45,13 @@ nix develop
 ┌──────────────────────────────────────────────────────────────────────┐
 │  FLAKE         flake.nix                                              │
 │  ├── lib/mkHost.nix         → Shared nixosSystem + HM wiring         │
-│  └── lib/base-system.nix  → Shared stefan-hacks user account        │
+│  ├── lib/base-system.nix  → Shared stefan-hacks user account        │
+│  └── lib/profiles/desktop.nix → Shared imports for desktop hosts     │
 │                                                                      │
 │  HOST          hosts/<host>/default.nix                               │
 │  ├── hardware-configuration.nix   (generated, per-machine)           │
 │  ├── sensors.nix                  (host-specific hardware quirks)    │
-│  └── imports → ../../system-level/*.nix  (explicit list)             │
+│  └── imports → ../../lib/profiles/desktop.nix + host-specific      │
 │                                                                      │
 │  SYSTEM        system-level/                                          │
 │  ├── boot.nix, networking.nix, firewall.nix                          │
@@ -75,7 +76,7 @@ nix develop
 | **System** | One-concern modules. Desktop hosts import desktop/audio/bluetooth/etc. Headless hosts import only core modules. |
 | **User** | Dotfiles, program configs, shell aliases, GNOME dconf, ICC color profiles. Declarative via Home Manager with per-host entry points. |
 
-**No aggregator files.** `ghost` and `titan` import ~25 `system-level/*.nix` modules directly. `minimal` and `server` import only the core subset. This makes troubleshooting trivial — comment out a module to bisect issues.
+**Desktop profile.** `ghost` and `titan` import `lib/profiles/desktop.nix` which bundles the ~25 common desktop modules. Host `default.nix` files then add host-specific extras (power.nix, sensors.nix, etc.). This keeps the bisect-friendly property without copy-paste drift.
 
 ---
 
@@ -89,15 +90,17 @@ nix develop
 │
 ├── lib/
 │   ├── mkHost.nix              # Shared nixosSystem + HM wiring for all hosts
-│   └── base-system.nix         # Shared stefan-hacks user account
+│   ├── base-system.nix         # Shared stefan-hacks user account
+│   └── profiles/
+│       └── desktop.nix         # Shared imports for ghost and titan (~25 modules)
 │
 ├── hosts/
 │   ├── ghost/
-│   │   ├── default.nix             # Explicit imports (~25 system-level modules)
+│   │   ├── default.nix             # Desktop profile + power.nix + hardware
 │   │   ├── hardware-configuration.nix
 │   │   └── disko-config.nix
 │   ├── titan/
-│   │   ├── default.nix             # Explicit imports + sensors.nix
+│   │   ├── default.nix             # Desktop profile + sensors.nix + hardware
 │   │   ├── hardware-configuration.nix
 │   │   ├── sensors.nix             # k10temp (no it87 — EC firmware limitation)
 │   │   └── disko-config.nix
@@ -131,6 +134,7 @@ nix develop
 │   ├── nvf.nix                     # Declarative Neovim (LSP, DAP, treesitter)
 │   ├── packages.nix                # System-wide packages + nix tooling
 │   ├── podman.nix                  # Declarative OCI containers
+│   ├── power.nix                   # Laptop power: thermald, fstrim, tmp.cleanOnBoot
 │   ├── printing.nix                # CUPS
 │   ├── programs.nix                # fzf, mtr, gnupg agent
 │   ├── sensors.nix                 # OpenRGB + OpenTabletDriver
@@ -158,9 +162,9 @@ nix develop
     │   ├── color-profiles.nix      # GNOME ICC profile deployment
     │   ├── fastfetch.nix           # System info display
     │   ├── git.nix                 # Git config + aliases
-    │   ├── helix.nix               # Evil-helix editor
-    │   ├── kitty.nix               # Terminal emulator
-    │   ├── lazyvim.nix             # LazyVim configuration
+    │   ├── helix.nix               # Helix editor config
+    │   ├── isle.nix                # Isle GNOME extension + daemon
+    │   ├── kitty.nix               # Terminal emulator (Catppuccin themes)
     │   ├── nixdatifier.nix         # NixOS desktop widget
     │   ├── starship.nix            # Shell prompt
     │   ├── tailspin.nix            # Log highlighter
@@ -213,7 +217,7 @@ Uncomment the disko imports in the host's `default.nix`:
 ```bash
 nano hosts/titan/default.nix
 # Uncomment these two lines:
-# "${builtins.fetchTarball "https://github.com/nix-community/disko/archive/master.tar.gz"}/module.nix"
+# inputs.disko.nixosModules.default
 # ./disko-config.nix
 ```
 
@@ -378,7 +382,7 @@ If you already have a working NixOS system and just want the user dotfiles:
 | `flatpak.nix` | Declarative flatpak apps |
 | `fwupd.nix` | Firmware update daemon (fwupdmgr) |
 | `grc.nix` | Generic Colouriser aliases for 80+ system commands |
-| `hardening.nix` | Security hardening (audit, usbguard, sysctl) |
+| `hardening.nix` | Security hardening (OpenSSH key-only, audit, nscd sandbox) |
 | `kanata.nix` | Keyboard remapping (KDL config) |
 | `locale.nix` | Timezone, locale, keymap |
 | `logging.nix` | Journald settings |
@@ -388,6 +392,7 @@ If you already have a working NixOS system and just want the user dotfiles:
 | `nvf.nix` | Declarative Neovim (LSP, DAP, treesitter) |
 | `packages.nix` | System-wide packages + nix tooling |
 | `podman.nix` | Declarative OCI containers (Debian @ :2222, Rocky @ :2223). Podman 6+ DNS explicitly enabled. |
+| `power.nix` | Laptop power management: thermald, fstrim, tmp.cleanOnBoot (ghost only) |
 | `printing.nix` | CUPS |
 | `programs.nix` | fzf, mtr, gnupg agent |
 | `sensors.nix` | OpenRGB + OpenTabletDriver |
@@ -407,9 +412,9 @@ If you already have a working NixOS system and just want the user dotfiles:
 | `color-profiles.nix` | GNOME ICC color profile deployment (per-host) |
 | `fastfetch.nix` | System info (Catppuccin-Mocha palette) |
 | `git.nix` | Git config + aliases |
-| `helix.nix` | Editor theme |
-| `kitty.nix` | Terminal (dynamic themes via gnome-island; kitty-themes collection) |
-| `lazyvim.nix` | LazyVim configuration |
+| `helix.nix` | Helix editor config |
+| `isle.nix` | Isle GNOME extension + daemon |
+| `kitty.nix` | Terminal emulator (Catppuccin themes) |
 | `nixdatifier.nix` | NixOS desktop widget |
 | `starship.nix` | Shell prompt (Catppuccin-Mocha palette) |
 | `tailspin.nix` | Log highlighter with theme support |
@@ -438,7 +443,7 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 
 | Decision | Rationale |
 |---|---|
-| **Explicit per-host imports** | No aggregator files. Every host lists exactly what it needs. Troubleshooting is comment-out-and-rebuild. |
+| **Explicit per-host imports + shared desktop profile** | `lib/profiles/desktop.nix` bundles common desktop modules; hosts add extras. No hidden aggregators. Troubleshooting is comment-out-and-rebuild. |
 | **Single-purpose modules** | A module named `audio.nix` only touches audio. No kitchen-sink files. |
 | **Flakes** | Reproducible inputs with lockfile. All hosts share one `flake.nix`. |
 | **Home Manager** | Declarative per-user config. Clean separation from system modules. Per-host entry points under `hosts/<host>.nix`. |
@@ -448,7 +453,7 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 | **All shell tools in HM** | atuin, zoxide, carapace, starship, blesh are all user-level to avoid init-order conflicts. |
 | **nix-my-gnome for dconf** | GNOME settings are generated from a live dconf dump, not hand-edited. Reproducible and version-controlled. |
 | **KDL for complex configs** | Zellij and Kanata use raw KDL instead of Nix attrset serialization for readability. |
-| **Flake-based auto-upgrade** | `system.autoUpgrade.flake` with `--update-input nixpkgs` replaces deprecated channel-based upgrades. |
+| **Auto-upgrade disabled** | `system.autoUpgrade` is intentionally disabled. Upgrades are manual via `nh os switch` or `nixos-rebuild switch`. |
 | **Registry pinning** | `nix.registry.nixpkgs.flake = inputs.nixpkgs` pins `nix run nixpkgs#foo` to the exact locked nixpkgs. |
 | **Declarative containers** | Podman containers (Debian, Rocky Linux) declared in Nix for reproducible local dev environments. |
 | **ICC profiles in repo** | GNOME color calibrations stored per-host under `assets/icc/<host>/` and linked via Home Manager. |
@@ -470,7 +475,8 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 | `kitty-scrollback` | `github:mikesmithgh/kitty-scrollback.nvim/v8.0.0` | Kitty scrollback plugin (non-flake) |
 | `pure-vim` | `github:stefan-hacks/pure-vim` | Declarative Vim configuration |
 | `por-cli` | `github:stefan-hacks/por-cli` | Terminal video search & playback |
-| `gnome-island` | `github:stefan-hacks/gnome-island` | GNOME theme sync for kitty |
+| `isle` | `github:zickrian/isle/v1.8.4` | GNOME extension + daemon (non-flake) |
+| `disko` | `github:nix-community/disko` | Declarative disk partitioning (install-only) |
 
 > **Deduplication:** All inputs that depend on `nixpkgs` or `home-manager` use `inputs.<name>.follows = "nixpkgs"` / `follows = "home-manager"` so the lock file contains a single copy of each.
 
@@ -480,8 +486,8 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 
 | Host | Hardware | Desktop? | Explicit imports | Notes |
 |---|---|---|---|---|
-| **ghost** | Intel/AMD, LUKS encrypted root | Yes | ~25 system-level modules | Plymouth graphical LUKS unlock. ICC color profiles in `assets/icc/ghost/`. |
-| **titan** | AZW SER mini-PC, AMD GPU, LUKS encrypted root | Yes | ~25 system-level modules + `sensors.nix` | Shared LUKS UUID with ghost. k10temp only (no it87 fan sensor — EC limitation). |
+| **ghost** | Intel/AMD, LUKS encrypted root | Yes | Desktop profile + `power.nix` | Plymouth graphical LUKS unlock. zramSwap, thermald, fstrim. ICC color profiles in `assets/icc/ghost/`. |
+| **titan** | AZW SER mini-PC, AMD GPU, LUKS encrypted root | Yes | Desktop profile + `sensors.nix` | Separate LUKS UUID from ghost. k10temp only (no it87 fan sensor — EC limitation). |
 | **minimal** | Generic | No | Core subset only | No GPU drivers, no desktop, no Plymouth, no audio. |
 | **server** | Headless | No | Core subset only | No desktop, minimal packages, no graphical boot. |
 
@@ -639,7 +645,6 @@ All three are configured in `flake.nix` and run as part of the flake `checks` ou
 ## Tooling in `packages.nix`
 
 - `nh` — NixOS helper
-- `nix-output-monitor` (`nom`) — Live build TUI
 - `nix-index` + `nix-locate` — Find which package owns a file
 - `nix-tree` — Interactive dependency browser
 - `nix-graph` — TUI dependency graph viewer
@@ -647,7 +652,7 @@ All three are configured in `flake.nix` and run as part of the flake `checks` ou
 - `nix-du` — Accurate store disk usage
 - `deadnix` — Dead code finder
 - `statix` — Linter with `--fix`
-- `alejandra` / `nixpkgs-fmt` — Formatters
+- `alejandra` — Formatter (via treefmt)
 - `comma` — Run packages without installing: `, cowsay hello`
 
 ---
