@@ -59,6 +59,12 @@
       url = "github:zickrian/isle/v1.8.4";
       flake = false;
     };
+
+    # Disko — declarative disk partitioning for NixOS installs.
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
@@ -132,7 +138,6 @@
       packages = with nixpkgs.legacyPackages.${system}; [
         deadnix
         statix
-        nixpkgs-fmt
         treefmtEval.config.build.wrapper
       ];
       shellHook = ''

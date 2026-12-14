@@ -43,5 +43,9 @@
       dates = "weekly";
       options = "--delete-older-than 7d";
     };
+
+    # Prevent the Nix store from consuming all disk space between GC runs.
+    settings.min-free = "5G";
+    settings.max-free = "50G";
   };
 }
