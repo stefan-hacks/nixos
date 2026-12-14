@@ -54,9 +54,11 @@ _: {
     # to prevent resume hangs from s2idle/deep sleep.
     # nvme_core.default_ps_max_latency_us=0  → disables NVMe power state transitions
     # i915.enable_psr=0                      → disables Panel Self Refresh
+    # audit_backlog_limit=8192               → prevents kauditd hold queue overflow
     kernelParams = [
       "nvme_core.default_ps_max_latency_us=0"
       "i915.enable_psr=0"
+      "audit_backlog_limit=8192"
     ];
   };
 

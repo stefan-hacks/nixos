@@ -32,10 +32,11 @@ in {
     home.packages = [cfg.package];
 
     # Same places upstream's install.sh writes to, but as store symlinks.
+    # Note: D-Bus activation files are omitted because home.packages already
+    # makes them available via the user profile (/etc/profiles/per-user/...).
+    # Symlinking them here too would create duplicate-name warnings in dbus-broker.
     xdg.dataFile = {
       "gnome-shell/extensions/${uuid}".source = "${share}/gnome-shell/extensions/${uuid}";
-      "dbus-1/services/io.github.zickrian.isle.Daemon.service".source = "${share}/dbus-1/services/io.github.zickrian.isle.Daemon.service";
-      "dbus-1/services/io.github.zickrian.isle.ShelfWindow.service".source = "${share}/dbus-1/services/io.github.zickrian.isle.ShelfWindow.service";
       "fonts/isle/InterVariable.ttf".source = "${share}/fonts/truetype/isle/InterVariable.ttf";
     };
 

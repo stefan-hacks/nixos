@@ -30,7 +30,6 @@
     evil-helix
     hw-probe
     less
-    lynis
     dysk
     alsa-tools
     gnome-firmware
@@ -152,12 +151,7 @@
     # Monitoring / System Info
     ###########################################################################
     btop
-    htop
-    atop
     fastfetch
-    cpufetch
-    inxi
-    onefetch
     lsof
     pciutils
     usbutils
@@ -207,8 +201,6 @@
     ddrescue
     ncdu
     duf
-    dust
-    dua
 
     ###########################################################################
     # Security
@@ -235,10 +227,6 @@
     ###########################################################################
     # TUI / File Managers
     ###########################################################################
-    lf
-    ranger
-    mc
-    skim
     yazi
     zellij
 
@@ -246,7 +234,6 @@
     # Terminal Emulators
     ###########################################################################
     kitty
-    foot
 
     ###########################################################################
     # Desktop / Browsers / Productivity
@@ -258,7 +245,7 @@
 
     ###########################################################################
     # Media
-    # NOTE: Most GUI media apps moved to flatpaks (system-level/flatpak.nix).
+    # NOTE: Most GUI apps moved to flatpaks (system-level/flatpak.nix).
     # Kept: kew (TUI, not on Flathub), ffmpeg/cava/chafa/yt-dlp (CLI tools)
     ###########################################################################
     ffmpeg
@@ -269,12 +256,6 @@
     cava
     chafa
     pomodoro
-
-    ###########################################################################
-    # Communication
-    # NOTE: All GUI communication apps moved to flatpaks (system-level/flatpak.nix).
-    ###########################################################################
-    # (empty — hermes-desktop is managed separately if installed)
 
     ###########################################################################
     # System Tools / Misc
@@ -293,8 +274,6 @@
     exiftool
     guvcview
     llama-cpp
-    # impression  → moved to flatpak (io.gitlab.adhami3310.Impression)
-    # qbittorrent → moved to flatpak (org.qbittorrent.qBittorrent)
 
     ###########################################################################
     # Virtualization
