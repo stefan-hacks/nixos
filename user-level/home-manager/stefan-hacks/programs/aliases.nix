@@ -177,6 +177,7 @@
     nlint = "statix check";
     nfix = "statix fix";
     ndead = "deadnix";
+    ncheck = "alejandra . && deadnix --no-lambda-pattern-names . && statix check . && nix flake check";
     nls = "nix profile list";
     nreg = "nix registry list";
     update = "nupgrade";
