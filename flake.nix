@@ -56,7 +56,7 @@
 
     # Upstream isle — not a flake; pinned at the latest release tag.
     isle = {
-      url = "github:zickrian/isle/v1.8.4";
+      url = "github:zickrian/isle/v1.8.6";
       flake = false;
     };
 
