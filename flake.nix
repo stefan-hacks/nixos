@@ -56,7 +56,7 @@
 
     # Upstream isle — not a flake; pinned at the latest release tag.
     isle = {
-      url = "github:zickrian/isle/v1.8.6";
+      url = "github:stefan-hacks/isle/fix-notifications-crash";
       flake = false;
     };
 

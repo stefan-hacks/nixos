@@ -78,16 +78,16 @@
     "isle": {
       "flake": false,
       "locked": {
-        "lastModified": 1797273550,
-        "narHash": "sha256-HcnNKuDFO5BzzXFOgRjJC2tktirDT40iVxUTZFisGMI=",
-        "owner": "zickrian",
+        "lastModified": 1797485836,
+        "narHash": "sha256-Va94K/WMca7SLkF66XV+qP5p2EJRY/ZqrUKL5yCJDm4=",
+        "owner": "stefan-hacks",
         "repo": "isle",
-        "rev": "6d86c1755d3e33ee14f47f5c823ce18f2c953779",
+        "rev": "0df0b4995e889b3263138c6cd4ac1f5092061dc4",
         "type": "github"
       },
       "original": {
-        "owner": "zickrian",
-        "ref": "v1.8.6",
+        "owner": "stefan-hacks",
+        "ref": "fix-notifications-crash",
         "repo": "isle",
         "type": "github"
       }
