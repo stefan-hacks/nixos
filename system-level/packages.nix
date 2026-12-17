@@ -234,6 +234,7 @@
     # Desktop / Browsers / Productivity
     # NOTE: Most GUI apps moved to flatpaks (system-level/flatpak.nix).
     ###########################################################################
+    chromium
     gnome-tweaks
     gnome-themes-extra
     adw-gtk3

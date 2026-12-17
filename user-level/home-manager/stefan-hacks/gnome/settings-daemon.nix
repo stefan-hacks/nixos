@@ -39,7 +39,7 @@
       last-folder-path = "/home/stefan-hacks/Documents/Resume";
     };
 
-    "org/gnome/portal/filechooser/org.chromium.Chromium" = {
+    "org/gnome/portal/filechooser/chromium-browser" = {
       last-folder-path = "/home/stefan-hacks/Downloads/docs";
     };
 

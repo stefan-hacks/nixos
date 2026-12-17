@@ -3,7 +3,7 @@
 {lib, ...}: {
   dconf.settings = {
     "org/gnome/desktop/notifications" = {
-      application-children = ["firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel" "de-haeckerfelix-shortwave" "discord" "org-gnome-pomodoro" "com-ktechpit-whatsie" "org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany" "org-gnome-evolution" "mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software" "com-onepassword-onepassword" "com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" "org-chromium-chromium"];
+      application-children = ["firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel" "de-haeckerfelix-shortwave" "discord" "org-gnome-pomodoro" "com-ktechpit-whatsie" "org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany" "org-gnome-evolution" "mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software" "com-onepassword-onepassword" "com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver"];
       show-banners = true;
     };
 
@@ -93,10 +93,6 @@
 
     "org/gnome/desktop/notifications/application/nixdatifier" = {
       application-id = "nixdatifier.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/org-chromium-chromium" = {
-      application-id = "org.chromium.Chromium.desktop";
     };
 
     "org/gnome/desktop/notifications/application/org-gnome-calendar" = {

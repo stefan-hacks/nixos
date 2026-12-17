@@ -24,7 +24,7 @@
     # Each string is a flathub app ID.  Add/remove as desired.
     packages = [
       # ── Browsers ──
-      "org.chromium.Chromium"
+      # (Chromium is installed via nixpkgs in system-level/packages.nix)
 
       # ── Productivity / Office ──
       "net.cozic.joplin_desktop"
