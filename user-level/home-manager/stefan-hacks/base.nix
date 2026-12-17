@@ -16,7 +16,7 @@
     ./programs/color-profiles.nix
     ./programs/tailspin.nix
     ./programs/isle.nix
-    # ./programs/lin.nix
+    ./programs/lin.nix
     ./programs/pure-vim.nix
     ./programs/por-cli.nix
   ];
@@ -33,10 +33,5 @@
     sessionVariables = {
       NH_FLAKE = "/home/stefan-hacks/.config/nixos";
     };
-  };
-
-  programs = {
-    home-manager.enable = true;
-    lin.enable = true;
   };
 }
