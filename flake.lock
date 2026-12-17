@@ -249,11 +249,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797273292,
-        "narHash": "sha256-PKmgMNQJmHuc0R5Oe17s18USJi1NDSt7IRKtyT14hgM=",
+        "lastModified": 1797482478,
+        "narHash": "sha256-0tpK/8JGeeMDk8qlhMrjKn1nKmDlNv4V46hCrZUVn5s=",
         "owner": "stefan-hacks",
         "repo": "pure-vim",
-        "rev": "b1c172a27428ff6dc492daebef396d03724881fc",
+        "rev": "aeb6375c5168689a8cb88b7039fcc6e7abf08dbf",
         "type": "github"
       },
       "original": {
