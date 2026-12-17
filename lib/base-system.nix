@@ -11,6 +11,7 @@ _: {
       "video"
       "audio"
       "dialout"
+      "input"
     ];
   };
 }

@@ -10,7 +10,12 @@
 #   1. Unplug/replug the USB receiver
 #   2. Open Chromium → Epomaker/Via driver page
 #   3. Click "Bind Device" and select your keyboard
-_: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   services.udev.extraRules = ''
     # Apple-ish / generic
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="024f", TAG+="uaccess"
@@ -106,8 +111,26 @@ _: {
     # 39ab series
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="39ab", ATTRS{idProduct}=="9016", TAG+="uaccess"
 
-    # b6a4 series
-    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="b6a4", ATTRS{idProduct}=="4000", TAG+="uaccess"
-    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="b6a4", ATTRS{idProduct}=="4001", TAG+="uaccess"
+    # USB-level enumeration for WebHID in Chromium
+    SUBSYSTEM=="usb", ATTR{idVendor}=="39ab", ATTR{idProduct}=="9016", TAG+="uaccess"
   '';
+
+  # Trigger udev for existing Epomaker devices after rebuild + on boot
+  system.activationScripts.epomaker-udev = lib.mkIf config.services.udev.enable ''
+    echo "Triggering udev for Epomaker HID devices..."
+    ${pkgs.udev}/bin/udevadm trigger --subsystem-match=hidraw --attr-match=idVendor=39ab || true
+    ${pkgs.udev}/bin/udevadm trigger --subsystem-match=usb --attr-match=idVendor=39ab || true
+  '';
+
+  # Also run at boot via systemd for devices already plugged in
+  systemd.services.epomaker-udev-trigger = {
+    description = "Trigger udev for Epomaker HID devices";
+    after = ["systemd-udevd.service"];
+    wantedBy = ["multi-user.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.udev}/bin/udevadm trigger --subsystem-match=hidraw --attr-match=idVendor=39ab";
+    };
+  };
 }
