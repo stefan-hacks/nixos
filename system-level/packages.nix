@@ -150,6 +150,7 @@
     ###########################################################################
     btop
     fastfetch
+    cpufetch
     lsof
     pciutils
     usbutils
