@@ -188,7 +188,7 @@
     ###########################################################################
     # Hardware / Disk / Filesystem
     ###########################################################################
-    kanata
+    # kanata  # DISABLED — commented out, preserved for reference
     parted
     gparted
     exfatprogs
