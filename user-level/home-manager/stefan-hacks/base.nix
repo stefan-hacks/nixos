@@ -17,6 +17,8 @@
     ./programs/tailspin.nix
     ./programs/isle.nix
     ./programs/lin.nix
+    ./programs/pure-vim.nix
+    ./programs/por-cli.nix
   ];
 
   home = {
@@ -34,13 +36,6 @@
   };
 
   programs = {
-    pure-vim = {
-      enable = true;
-      legacy = false;
-      enableLanguageTools = true;
-      extraRuntimepaths = [];
-    };
-    por-cli.enable = true;
     home-manager.enable = true;
     lin.enable = true;
   };
