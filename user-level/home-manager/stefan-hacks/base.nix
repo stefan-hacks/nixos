@@ -34,7 +34,12 @@
   };
 
   programs = {
-    pure-vim.enable = true;
+    pure-vim = {
+      enable = true;
+      legacy = false;
+      enableLanguageTools = true;
+      extraRuntimepaths = [];
+    };
     por-cli.enable = true;
     home-manager.enable = true;
     lin.enable = true;
