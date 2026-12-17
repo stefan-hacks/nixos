@@ -45,7 +45,7 @@ in {
       if [[ ! -d "$repoDir/.git" ]]; then
         $DRY_RUN_CMD mkdir -p "$repoDir"
         $DRY_RUN_CMD ${pkgs.git}/bin/git clone --branch ${cfg.branch} ${cfg.repoUrl} "$repoDir"
-      elif ${cfg.syncOnActivation}; then
+      elif ${lib.boolToString cfg.syncOnActivation}; then
         # Fetch latest; if dirty locally we leave it alone (user may have unpushed changes)
         $DRY_RUN_CMD ${pkgs.git}/bin/git -C "$repoDir" fetch origin ${cfg.branch} || true
         # Only reset if working tree is clean
