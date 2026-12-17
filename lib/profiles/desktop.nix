@@ -26,6 +26,7 @@
     ../../system-level/printing.nix
     ../../system-level/theming.nix
     ../../system-level/flatpak.nix
+    ../../system-level/epomaker.nix
     ../../system-level/nvf.nix
   ];
 }
