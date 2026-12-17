@@ -1,4 +1,4 @@
-_: {
+{lib, ...}: {
   imports = [
     ./hardware-configuration.nix
     ../../lib/profiles/desktop.nix
@@ -8,11 +8,22 @@ _: {
   networking.hostName = "ghost";
 
   boot = {
-    # LUKS encrypted root
+    # LUKS encrypted root — allow TRIM for SSD longevity.
+    # The root device is declared in hardware-configuration.nix;
+    # we only add allowDiscards here.
+    initrd.luks.devices."luks-1c4a048e-611a-4b00-a010-8d7ed256deca".allowDiscards = lib.mkDefault true;
+
+    # LUKS encrypted swap — allow TRIM.
     initrd.luks.devices."luks-c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce" = {
       device = "/dev/disk/by-uuid/c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce";
       allowDiscards = true;
     };
+
+    # Hibernate resume from swap LUKS device.
+    resumeDevice = "/dev/mapper/luks-c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce";
+
+    # Modern initrd with systemd is the default in NixOS 26.11+
+    # (scripted initrd has been removed).
 
     # Plymouth graphical boot splash + LUKS unlock prompt.
     # Uses the default theme (spinner) showing a lock icon for LUKS unlock.
@@ -22,11 +33,9 @@ _: {
     # to prevent resume hangs from s2idle/deep sleep.
     # nvme_core.default_ps_max_latency_us=0  → disables NVMe power state transitions
     # i915.enable_psr=0                      → disables Panel Self Refresh
-    # audit_backlog_limit=8192               → prevents kauditd hold queue overflow
     kernelParams = [
       "nvme_core.default_ps_max_latency_us=0"
       "i915.enable_psr=0"
-      "audit_backlog_limit=8192"
     ];
   };
 

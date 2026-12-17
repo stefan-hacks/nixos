@@ -1,5 +1,7 @@
-# Desktop environment — GNOME on X11
+# Desktop environment — GNOME on Wayland
 {pkgs, ...}: {
+  hardware.enableAllFirmware = true;
+
   services = {
     # Enable the X11 windowing system.
     xserver = {

@@ -23,7 +23,5 @@ _: {
       "rd.systemd.show_status=auto" # Same for initrd
       "vt.global_cursor_default=0" # Hide blinking cursor
     ];
-
-    consoleLogLevel = 0;
   };
 }

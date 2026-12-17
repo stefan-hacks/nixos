@@ -5,6 +5,7 @@
 _: {
   hardware.bluetooth = {
     enable = true;
+    powerOnBoot = true;
 
     #   General = {
     #     # Experimental mode improves BLE HID support (required by MX Master 3S).

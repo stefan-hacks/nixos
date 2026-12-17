@@ -24,5 +24,6 @@ _: {
   # To revert: remove this systemd.user.services block.
   systemd.user.services.pipewire = {
     after = ["rtkit-daemon.service"];
+    wants = ["rtkit-daemon.service"];
   };
 }
