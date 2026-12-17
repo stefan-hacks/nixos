@@ -16,6 +16,7 @@
     ./programs/color-profiles.nix
     ./programs/tailspin.nix
     ./programs/isle.nix
+    ./programs/lin.nix
   ];
 
   home = {
@@ -36,5 +37,6 @@
     pure-vim.enable = true;
     por-cli.enable = true;
     home-manager.enable = true;
+    lin.enable = true;
   };
 }
