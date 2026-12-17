@@ -115,13 +115,6 @@
     SUBSYSTEM=="usb", ATTR{idVendor}=="39ab", ATTR{idProduct}=="9016", TAG+="uaccess"
   '';
 
-  # Trigger udev for existing Epomaker devices after rebuild + on boot
-  system.activationScripts.epomaker-udev = lib.mkIf config.services.udev.enable ''
-    echo "Triggering udev for Epomaker HID devices..."
-    ${pkgs.udev}/bin/udevadm trigger --subsystem-match=hidraw --attr-match=idVendor=39ab || true
-    ${pkgs.udev}/bin/udevadm trigger --subsystem-match=usb --attr-match=idVendor=39ab || true
-  '';
-
   # Also run at boot via systemd for devices already plugged in
   systemd.services.epomaker-udev-trigger = {
     description = "Trigger udev for Epomaker HID devices";
@@ -130,7 +123,7 @@
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      ExecStart = "${pkgs.udev}/bin/udevadm trigger --subsystem-match=hidraw --attr-match=idVendor=39ab";
+      ExecStart = "${pkgs.systemd}/bin/udevadm trigger --subsystem-match=hidraw --attr-match=idVendor=39ab";
     };
   };
 }
