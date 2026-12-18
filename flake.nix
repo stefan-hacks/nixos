@@ -54,9 +54,9 @@
       flake = false;
     };
 
-    # Upstream isle — not a flake; pinned at the latest release tag.
+    # Isle — our downstream fork, main branch (kept in sync with upstream + our fixes).
     isle = {
-      url = "github:stefan-hacks/isle/fix-notifications-crash";
+      url = "github:stefan-hacks/isle/main";
       flake = false;
     };
 
