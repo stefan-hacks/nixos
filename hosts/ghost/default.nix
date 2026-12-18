@@ -3,6 +3,7 @@
     ./hardware-configuration.nix
     ../../lib/profiles/desktop.nix
     ../../system-level/power.nix
+    ../../system-level/gpu-passthrough.nix
   ];
 
   networking.hostName = "ghost";
