@@ -36,8 +36,8 @@
             ;; Left Ctrl → Layer 4: Text editing / mouse wheel emulation
             l4 (tap-hold $tap-time $hold-time lctl (layer-toggle four))
 
-            ;; Right Meta (S key) → Layer 5: Numbers
-            l5 (tap-hold $tap-time $hold-time rmet (layer-toggle five))
+            ;; Right Ctrl (S key) → Layer 5: Numbers
+            l5 (tap-hold $tap-time $hold-time rctrl (layer-toggle five))
 
             ;; Home row tap-hold modifiers
             ;; S key: tap=s, hold=Left Meta (Super/Windows key)
@@ -262,7 +262,7 @@
             tab  @qq  @ww  e    @rr  @tt  @yy  @uu  @ii  @oo  p    @so  @sc  @pi
             esc  @aa  @ss  @dd  @ff  @gg    @hh  @jj  @kk  @ll  @se  @ap  ret
             lsft @zz  @xx  @cc  @vv  b    n    m    @co  @fu  @fs  rsft
-            @l4  @l3  @la           @l2             @ra  @l5    rctl
+            @l4  @l3  @la           @l2             @ra  @rmet    @l5
           )
 
           ;; LAYER TWO - Symbols - programming layer - spacebar held
@@ -293,7 +293,7 @@
             _    _    _           _                 _    _    _
           )
 
-           ;; LAYER FIVE - Editing - text and terminal editing layer - right super key held
+           ;; LAYER FIVE - Editing - text and terminal editing layer - right ctrl key held
            (deflayer five
             caps @qtd @pum @dsb @isb @mut @vdn @vup @mic @psc @lts _    _
             grv  _    _    _    _    _    _    _    _    _    _    _    _    bspc
