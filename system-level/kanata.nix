@@ -262,7 +262,7 @@
             tab  @qq  @ww  e    @rr  @tt  @yy  @uu  @ii  @oo  p    @so  @sc  @pi
             esc  @aa  @ss  @dd  @ff  @gg    @hh  @jj  @kk  @ll  @se  @ap  ret
             lsft @zz  @xx  @cc  @vv  b    n    m    @co  @fu  @fs  rsft
-            @l4  @l3  @la           @l2             @ra  @rmet    @l5
+            @l4  @l3  @la           @l2             @ra  rmet @l5
           )
 
           ;; LAYER TWO - Symbols - programming layer - spacebar held
