@@ -6,7 +6,11 @@
 # loses its display. For testing Rikka in a VM, VirGL (software/virtual GPU
 # with host OpenGL acceleration) is the recommended approach. This module
 # remains ready for future dedicated-GPU passthrough.
-{lib, config, ...}: {
+{
+  lib,
+  config,
+  ...
+}: {
   # Enable Intel IOMMU in the kernel.
   boot.kernelParams = [
     "intel_iommu=on"
