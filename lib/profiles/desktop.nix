@@ -21,7 +21,7 @@
     ../../system-level/desktop.nix
     ../../system-level/audio.nix
     ../../system-level/avatar.nix
-    # ../../system-level/kanata.nix  # DISABLED — commented out, preserved for reference
+    ../../system-level/kanata.nix
     ../../system-level/virtualization.nix
     ../../system-level/printing.nix
     ../../system-level/theming.nix
