@@ -1,6 +1,6 @@
 # ⌨️ Kanata + GNOME — Full Keyboard-Driven Workflow
 
-> Declarative keyboard remapping with Kanata. Four layers, home-row modifiers,
+> Declarative keyboard remapping with Kanata. Five layers, home-row modifiers,
 > and native GNOME window-management integration — no mouse required.
 
 ---
@@ -47,6 +47,9 @@ keys; holds longer than 200ms activate the modifier/layer.
 │                                                             │
 │  LAYER 4 — Text Editing (hold Left Ctrl)                    │
 │  └─ Mouse wheel emulation, arrow keys, word deletion        │
+│                                                             │
+│  LAYER 5 — Numbers (hold Right Meta)                         │
+│  └─ Numpad overlay for rapid numeric entry                  │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -88,6 +91,7 @@ The home row keys act as normal letters when tapped, but as modifiers when held:
 | **Space**             | Space      | **Layer 2** (Symbols + Programming) |
 | **Left Meta (S key)** | Left Super | **Layer 3** (Windows/Workspaces)    |
 | **Left Ctrl**         | Left Ctrl  | **Layer 4** (Editing)               |
+| **Right Meta**        | Right Ctrl | **Layer 5** (Numbers)               |
 
 ### Number Row — Shifted Symbols on Hold
 
@@ -310,6 +314,29 @@ for terminals and editors that don't support mouse wheel.
 
 ---
 
+## Layer 5 — Numbers (Hold Right Meta)
+
+Activated by **holding Right Meta** (Right Super / Right Ctrl). This layer
+provides a numpad overlay on the right-hand side of the keyboard for rapid
+numeric entry.
+
+| Key | Action    |
+| --- | --------- |
+| **Y** | `7`       |
+| **U** | `8`       |
+| **I** | `9`       |
+| **H** | `4`       |
+| **J** | `5`       |
+| **K** | `6`       |
+| **N** | `1`       |
+| **M** | `2`       |
+| **,** | `3`       |
+| **.** | `0`       |
+| **O** | `.`       |
+| **L** | `Enter`   |
+
+---
+
 ## Quick Reference Card
 
 ### Layer Activation
@@ -319,6 +346,7 @@ for terminals and editors that don't support mouse wheel.
 | **Space**             | Layer 2 | Symbols              |
 | **S key (Left Meta)** | Layer 3 | Windows & Workspaces |
 | **Left Ctrl**         | Layer 4 | Text Editing         |
+| **Right Meta**        | Layer 5 | Numbers              |
 
 ### Most-Used Combos
 
@@ -338,6 +366,7 @@ for terminals and editors that don't support mouse wheel.
 | **Screenshot**                    | Hold F9                 |
 | **Type `#`**                      | Hold Space, tap 3       |
 | **Type `{`**                      | Hold Space, tap [       |
+| **Type 5**                        | Hold Right Meta, tap J  |
 
 ---
 
@@ -346,6 +375,8 @@ for terminals and editors that don't support mouse wheel.
 The Kanata config is entirely declarative:
 
 - **`system-level/kanata.nix`** — The Kanata service and KDL configuration
+- **`lib/profiles/desktop.nix`** — Imports kanata.nix for desktop hosts
+- **`system-level/packages.nix`** — Installs the `kanata` package
 - **`user-level/home-manager/stefan-hacks/gnome/window-manager.nix`** — GNOME
   keybindings for spatial positioning
 - **`system-level/desktop.nix`** — GNOME extensions (blur-my-shell,
@@ -355,10 +386,44 @@ All changes require a rebuild:
 
 ```bash
 cd ~/.config/nixos
-sudo nixos-rebuild switch --flake .#titan
+sudo nixos-rebuild switch --flake .#ghost
 ```
 
 The Kanata service auto-restarts on rebuild. No manual `systemctl` needed.
+
+### Suspend/Resume Handling
+
+Kanata polls `/dev/input/event*` file descriptors. During suspend/resume (S3/S4),
+the kernel interrupts blocked syscalls with `EINTR`. The config includes a
+**post-resume systemd service** (`kanata-resume`) that automatically restarts
+Kanata after waking from sleep, plus a `Restart=on-failure` policy on the main
+service for robustness.
+
+---
+
+## Enabling / Disabling Kanata
+
+Kanata is currently **enabled** by default on desktop hosts (`ghost`, `titan`).
+
+To disable:
+
+1. Comment the import in `lib/profiles/desktop.nix`:
+   ```nix
+   # ../../system-level/kanata.nix
+   ```
+
+2. Comment the package in `system-level/packages.nix`:
+   ```nix
+   # kanata
+   ```
+
+3. Rebuild:
+   ```bash
+   sudo nixos-rebuild switch --flake .#ghost
+   ```
+
+The `system-level/kanata.nix` file itself should **not** be modified — keep it
+as the single source of truth for the Kanata configuration.
 
 ---
 
@@ -375,6 +440,8 @@ The Kanata service auto-restarts on rebuild. No manual `systemctl` needed.
    managers. No mouse needed.
 5. **F-row media controls are hold-only.** Tap F5 for F5; hold F5 for mute.
    Muscle memory develops quickly.
+6. **Layer 5 is great for spreadsheets.** Hold Right Meta and the right-hand
+   side becomes a numpad.
 
 ---
 
@@ -386,6 +453,7 @@ The Kanata service auto-restarts on rebuild. No manual `systemctl` needed.
 | Keys feel "sticky"                    | Increase `hold-time` in `kanata.nix`                                                        |
 | Spatial positioning doesn't work      | Verify GNOME keybindings with `gsettings list-recursively org.gnome.desktop.wm.keybindings` |
 | Want to reload config without rebuild | Hold S, tap F12 (Layer 3)                                                                   |
+| Kanata stops after resume             | Check `systemctl status kanata-resume.service` — it should auto-restart on wake             |
 
 ---
 
