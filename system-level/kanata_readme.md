@@ -48,7 +48,7 @@ keys; holds longer than 200ms activate the modifier/layer.
 │  LAYER 4 — Text Editing (hold Left Ctrl)                    │
 │  └─ Mouse wheel emulation, arrow keys, word deletion        │
 │                                                             │
-│  LAYER 5 — Numbers (hold Right Meta)                         │
+│  LAYER 5 — Numbers (hold Right Ctrl)                         │
 │  └─ Numpad overlay for rapid numeric entry                  │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -73,7 +73,7 @@ The home row keys act as normal letters when tapped, but as modifiers when held:
 | **H** | `h` | **~** ($HOME symbol)         |
 | **J** | `j` | **Right Ctrl**               |
 | **K** | `k` | **Right Alt**                |
-| **L** | `l` | **Right Super**              |
+| **L** | `l` | **Right Ctrl**               |
 | **;** | `;` | **Right Shift**              |
 
 **How to use:** Type normally — the keys register as letters. Need to press
@@ -91,7 +91,7 @@ The home row keys act as normal letters when tapped, but as modifiers when held:
 | **Space**             | Space      | **Layer 2** (Symbols + Programming) |
 | **Left Meta (S key)** | Left Super | **Layer 3** (Windows/Workspaces)    |
 | **Left Ctrl**         | Left Ctrl  | **Layer 4** (Editing)               |
-| **Right Meta**        | Right Ctrl | **Layer 5** (Numbers)               |
+| **Right Ctrl**        | Right Ctrl | **Layer 5** (Numbers)               |
 
 ### Number Row — Shifted Symbols on Hold
 
@@ -314,9 +314,9 @@ for terminals and editors that don't support mouse wheel.
 
 ---
 
-## Layer 5 — Numbers (Hold Right Meta)
+## Layer 5 — Numbers (Hold Right Ctrl)
 
-Activated by **holding Right Meta** (Right Super / Right Ctrl). This layer
+Activated by **holding Right Ctrl** (the physical right Ctrl thumb key). This layer
 provides a numpad overlay on the right-hand side of the keyboard for rapid
 numeric entry.
 
@@ -346,7 +346,7 @@ numeric entry.
 | **Space**             | Layer 2 | Symbols              |
 | **S key (Left Meta)** | Layer 3 | Windows & Workspaces |
 | **Left Ctrl**         | Layer 4 | Text Editing         |
-| **Right Meta**        | Layer 5 | Numbers              |
+| **Right Ctrl**        | Layer 5 | Numbers              |
 
 ### Most-Used Combos
 
@@ -366,7 +366,7 @@ numeric entry.
 | **Screenshot**                    | Hold F9                 |
 | **Type `#`**                      | Hold Space, tap 3       |
 | **Type `{`**                      | Hold Space, tap [       |
-| **Type 5**                        | Hold Right Meta, tap J  |
+| **Type 5**                        | Hold Right Ctrl, tap J  |
 
 ---
 
@@ -440,7 +440,7 @@ as the single source of truth for the Kanata configuration.
    managers. No mouse needed.
 5. **F-row media controls are hold-only.** Tap F5 for F5; hold F5 for mute.
    Muscle memory develops quickly.
-6. **Layer 5 is great for spreadsheets.** Hold Right Meta and the right-hand
+6. **Layer 5 is great for spreadsheets.** Hold Right Ctrl and the right-hand
    side becomes a numpad.
 
 ---

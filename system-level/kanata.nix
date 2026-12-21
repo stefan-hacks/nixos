@@ -53,8 +53,8 @@
             jj (tap-hold $tap-time $hold-time j rctl)
             ;; K key: tap=k, hold=Right Alt
             kk (tap-hold $tap-time $hold-time k ralt)
-            ;; L key: tap=l, hold=Right Meta
-            ll (tap-hold $tap-time $hold-time l rmet)
+            ;; L key: tap=l, hold=Right Ctrl
+            ll (tap-hold $tap-time $hold-time l rctl)
 
             ;; Thumb cluster tap-hold modifiers
             ;; Backspace: tap=backspace, hold=delete
