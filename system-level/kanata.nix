@@ -21,7 +21,7 @@
             tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
             caps a    s    d    f    g    h    j    k    l    ;    '    ret
             lsft z    x    c    v    b    n    m    ,    .    /    rsft
-            lctl lmet lalt           spc            ralt rmet rctl
+            lctl lmet lalt           spc            ralt rctl
           )
 
           ;; Aliases
@@ -37,7 +37,7 @@
             l4 (tap-hold $tap-time $hold-time lctl (layer-toggle four))
 
             ;; Right Meta (S key) → Layer 5: Numbers
-            l5 (tap-hold $tap-time $hold-time rmet (layer-toggle five))
+            l5 (tap-hold $tap-time $hold-time rctl (layer-toggle five))
 
             ;; Home row tap-hold modifiers
             ;; S key: tap=s, hold=Left Meta (Super/Windows key)
@@ -262,7 +262,7 @@
             tab  @qq  @ww  e    @rr  @tt  @yy  @uu  @ii  @oo  p    @so  @sc  @pi
             esc  @aa  @ss  @dd  @ff  @gg    @hh  @jj  @kk  @ll  @se  @ap  ret
             lsft @zz  @xx  @cc  @vv  b    n    m    @co  @fu  @fs  rsft
-            @l4  @l3  @la           @l2             @ra  @l5    rctl
+            @l4  @l3  @la           @l2             @ra  @l5    
           )
 
           ;; LAYER TWO - Symbols - programming layer - spacebar held
@@ -272,7 +272,7 @@
             tab  S-1  S-2  S-3  S-4  S-5  0    S-9  S-0  S-[  S-]  [    ]    _
             esc  S-6  S-7  S-8  /    grv  S-grv S-\ S-;  S-'  _    _    ret
             _    -    S-=  S--  =    \    S-,  S-.  ,    .    S-/  _
-            _    _    _           _                 _    _    _
+            _    _    _           _                 _    _   
           )
           ;; LAYER THREE - Workspaces, Windows, Panes layer - left hand on left Windows key
           (deflayer three
@@ -281,7 +281,7 @@
             tab  @spq @spw @spe _    _    @wtl @dsl @dsr @wtr @pp  @pt  @nt  _
             esc  @spa @sps @spd _    _    @rpl @rpd @rpu @rpr @mls @mrs ret
             _    @spz @spx @spc _    _    @w1  @w2  @w3  @w4  _    _
-            _    _    _           _                 _    _    _
+            _    _    _           _                 _    _    
           )
           ;; LAYER FOUR - Editing - text and terminal editing layer - left ctrl key held
           (deflayer four
@@ -290,7 +290,7 @@
             tab  _    _    _    _    _    @mwl @mwd @mwu @mwr _    @dtb @dte _
             esc  _    _    _    _    _    left down up   rght bspc del  ret
             _    _    _    _    _    _    @dwb @dwf @tbd @tfd _    _
-            _    _    _           _                 _    _    _
+            _    _    _           _                 _    _  
           )
 
            ;; LAYER FIVE - Editing - text and terminal editing layer - right super key held
@@ -300,7 +300,7 @@
             tab  _    1    2    3    _    _    _    _    _    _    _    _    _
             esc  _    4    5    6    0    _    _    _    _    _    _    ret
             _    _    7    8    9    _    _    _    _    _    _    _
-            _    _    _           _                 _    _    _
+            _    _    _           _                 _    _ 
            )
 
           ;; lrld is a default shortcut to reload the configuration found on layer 3 in place of f12
