@@ -171,7 +171,9 @@
           kns() { kubectl config set-context --current --namespace="''${1:?usage: kns <namespace>}"; }
 
           # 'help' is a bash builtin — use 'g' instead
-          g() { "$@" --help 2>&1 | bathelp; }
+          # COLUMNS=999 prevents GNU coreutils from hard-wrapping at 80 cols
+          # when stdout is a pipe; the pager then soft-wraps to terminal width.
+          g() { COLUMNS=999 "$@" --help 2>&1 | bathelp; }
 
           # bathelp: colorised help output using bat (with pager for navigation)
           bathelp() {
