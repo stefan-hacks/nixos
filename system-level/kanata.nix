@@ -63,8 +63,8 @@
             ra (tap-hold $tap-time $hold-time ret ralt)
 
             ;; F-row system controls (hold activates media/window actions)
-            ;; F1: tap=F1, hold=quake terminal dropdown
-            qtd (tap-hold $tap-time $hold-time f1 C-A-q)
+            ;; F1: unassigned (GNOME Super+Enter handles quake terminal)
+            qtd (tap-hold $tap-time $hold-time f1 f1)
             ;; F2: tap=F2, hold=run command
             pum (tap-hold $tap-time $hold-time f2 A-f2)
             ;; F3: tap=F3, hold=decrease display brightness

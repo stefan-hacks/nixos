@@ -157,7 +157,7 @@ Hold any F-key to activate its secondary function:
 
 | Key     | Tap         | Hold                    |
 | ------- | ----------- | ----------------------- |
-| **F1**  | F1          | Quake terminal dropdown |
+| **F1**  | F1          | *(unassigned — GNOME Super+Enter opens quake terminal)* |
 | **F2**  | F2 (rename) | Run command (Alt+F2)    |
 | **F3**  | F3          | Decrease brightness     |
 | **F4**  | F4          | Increase brightness     |
