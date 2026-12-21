@@ -173,9 +173,9 @@
           # 'help' is a bash builtin — use 'g' instead
           g() { "$@" --help 2>&1 | bathelp; }
 
-          # bathelp: colorised help output using bat
+          # bathelp: colorised help output using bat (with pager for navigation)
           bathelp() {
-            bat --language=help --style=plain --paging=never "$@"
+            bat --language=help --style=plain --paging=always "$@"
           }
 
           # Colorised man pages via batman (bat-extras)
