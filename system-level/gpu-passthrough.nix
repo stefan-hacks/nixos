@@ -3,9 +3,9 @@
 #
 # Note: This host (HP EliteBook 840 G8, Tiger Lake) has an Intel iGPU only.
 # Full iGPU passthrough is impractical on a single-GPU laptop because the host
-# loses its display. For testing Rikka in a VM, VirGL (software/virtual GPU
-# with host OpenGL acceleration) is the recommended approach. This module
-# remains ready for future dedicated-GPU passthrough.
+# loses its display. VirGL (software/virtual GPU with host OpenGL acceleration)
+# is the recommended approach for VM graphics. This module remains ready for
+# future dedicated-GPU passthrough.
 {
   lib,
   config,
