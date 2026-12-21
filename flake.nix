@@ -54,12 +54,14 @@
       flake = false;
     };
 
-    # Upstream Isle — now a flake, but we consume it as a plain source tree
-    # so our custom pkgs/isle.nix overlay keeps working.
-    isle = {
-      url = "github:zickrian/isle";
-      flake = false;
-    };
+    # Upstream Isle — removed from flake inputs.
+    # To test upstream isle manually, follow the upstream README:
+    #   https://github.com/zickrian/isle#installation
+    # NixOS users should run the source build:
+    #   git clone https://github.com/zickrian/isle.git
+    #   cd isle && ./install.sh
+    # Then log out and back in, and enable the extension:
+    #   gnome-extensions enable isle@zickrian.github.io
 
     # Disko — declarative disk partitioning for NixOS installs.
     disko = {

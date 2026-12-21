@@ -163,7 +163,6 @@ nix develop
     │   ├── fastfetch.nix           # System info display
     │   ├── git.nix                 # Git config + aliases
     │   ├── helix.nix               # Helix editor config
-    │   ├── isle.nix                # Isle GNOME extension + daemon
     │   ├── kitty.nix               # Terminal emulator (Catppuccin themes)
     │   ├── nixdatifier.nix         # NixOS desktop widget
     │   ├── starship.nix            # Shell prompt
@@ -413,7 +412,6 @@ If you already have a working NixOS system and just want the user dotfiles:
 | `fastfetch.nix` | System info (Catppuccin-Mocha palette) |
 | `git.nix` | Git config + aliases |
 | `helix.nix` | Helix editor config |
-| `isle.nix` | Isle GNOME extension + daemon |
 | `kitty.nix` | Terminal emulator (Catppuccin themes) |
 | `nixdatifier.nix` | NixOS desktop widget |
 | `starship.nix` | Shell prompt (Catppuccin-Mocha palette) |
@@ -475,7 +473,6 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 | `kitty-scrollback` | `github:mikesmithgh/kitty-scrollback.nvim/v8.0.0` | Kitty scrollback plugin (non-flake) |
 | `pure-vim` | `github:stefan-hacks/pure-vim` | Declarative Vim configuration |
 | `por-cli` | `github:stefan-hacks/por-cli` | Terminal video search & playback |
-| `isle` | `github:zickrian/isle/v1.8.4` | GNOME extension + daemon (non-flake) |
 | `disko` | `github:nix-community/disko` | Declarative disk partitioning (install-only) |
 
 > **Deduplication:** All inputs that depend on `nixpkgs` or `home-manager` use `inputs.<name>.follows = "nixpkgs"` / `follows = "home-manager"` so the lock file contains a single copy of each.

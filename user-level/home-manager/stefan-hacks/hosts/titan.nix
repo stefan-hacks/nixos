@@ -4,6 +4,4 @@ _: {
     ../base.nix
     ../gnome
   ];
-
-  programs.isle.enable = true;
 }

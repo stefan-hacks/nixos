@@ -22,16 +22,6 @@ in
 
     modules = [
       {nixpkgs.hostPlatform = system;}
-      {
-        nixpkgs.overlays = [
-          (final: _prev: {
-            isle = final.callPackage ../pkgs/isle.nix {
-              src = inputs.isle;
-              version = "1.9.0";
-            };
-          })
-        ];
-      }
       hostPath
       home-manager.nixosModules.home-manager
       {

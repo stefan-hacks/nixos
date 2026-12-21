@@ -15,7 +15,6 @@
     ./programs/nixdatifier.nix
     ./programs/color-profiles.nix
     ./programs/tailspin.nix
-    ./programs/isle.nix
     # ./programs/lin.nix
     ./programs/pure-vim.nix
     ./programs/por-cli.nix
