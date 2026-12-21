@@ -35,6 +35,7 @@ in
               inputs.nixdatifier.homeManagerModules.default
               inputs.pure-vim.homeManagerModules.default
               inputs.por-cli.homeManagerModules.default
+              inputs.isle.homeManagerModules.default
               hmUserPath
             ];
           };
