@@ -85,15 +85,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797843474,
-        "narHash": "sha256-4naLgM4La4X7MGExfEn0/wkmydDH0v9zXXEVQoBLq0g=",
-        "owner": "zickrian",
+        "lastModified": 1797865691,
+        "narHash": "sha256-AMSzeSIpmkeKHFy3QV8KycC2HYmUBZsu6kkbBob2OUk=",
+        "owner": "stefan-hacks",
         "repo": "isle",
-        "rev": "214af1e925b5c85cc896ab2d64aff30aaa862cef",
+        "rev": "9428e566b9cd6c1654cc6e09eeafdda783f9be38",
         "type": "github"
       },
       "original": {
-        "owner": "zickrian",
+        "owner": "stefan-hacks",
+        "ref": "faster-animations",
         "repo": "isle",
         "type": "github"
       }

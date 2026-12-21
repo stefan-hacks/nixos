@@ -16,6 +16,7 @@
     ./programs/color-profiles.nix
     ./programs/tailspin.nix
     ./programs/isle.nix
+    ./programs/isle-animation-patch.nix
     # ./programs/lin.nix
     ./programs/pure-vim.nix
     ./programs/por-cli.nix

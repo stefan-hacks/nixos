@@ -54,9 +54,10 @@
       flake = false;
     };
 
-    # Isle — our fork with snappier animations (faster-animations branch).
+    # Upstream Isle — GNOME island extension + daemon.
+    # Provides nixosModules.default and homeManagerModules.default.
     isle = {
-      url = "github:stefan-hacks/isle/faster-animations";
+      url = "github:zickrian/isle";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
