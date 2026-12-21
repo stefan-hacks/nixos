@@ -89,6 +89,6 @@
 in {
   programs.isle = {
     enable = true;
-    package = lib.mkDefault islePatched;
+    package = lib.mkForce islePatched;
   };
 }
