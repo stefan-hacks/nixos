@@ -54,9 +54,10 @@
       flake = false;
     };
 
-    # Isle — our downstream fork, main branch (kept in sync with upstream + our fixes).
+    # Upstream Isle — now a flake, but we consume it as a plain source tree
+    # so our custom pkgs/isle.nix overlay keeps working.
     isle = {
-      url = "github:stefan-hacks/isle/main";
+      url = "github:zickrian/isle";
       flake = false;
     };
 

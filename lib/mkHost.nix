@@ -27,7 +27,7 @@ in
           (final: _prev: {
             isle = final.callPackage ../pkgs/isle.nix {
               src = inputs.isle;
-              version = "1.8.6";
+              version = "1.9.0";
             };
           })
         ];
