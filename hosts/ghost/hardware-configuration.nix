@@ -17,7 +17,11 @@
       kernelModules = [];
       luks.devices."luks-1c4a048e-611a-4b00-a010-8d7ed256deca".device = "/dev/disk/by-uuid/1c4a048e-611a-4b00-a010-8d7ed256deca";
     };
+    # KVM virtualisation:
+    #   Intel: "kvm-intel"
+    #   AMD:   "kvm-amd"
     kernelModules = ["kvm-intel"];
+
     extraModulePackages = [];
   };
 
@@ -37,5 +41,10 @@
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+
+  # CPU microcode updates:
+  #   Intel: hardware.cpu.intel.updateMicrocode
+  #   AMD:   hardware.cpu.amd.updateMicrocode
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  # hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

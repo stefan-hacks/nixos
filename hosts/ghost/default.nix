@@ -29,13 +29,20 @@
     # Uses the default theme (spinner) showing a lock icon for LUKS unlock.
     plymouth.enable = true;
 
-    # Tiger Lake HP EliteBook 840 G8 stability: disable NVMe APST and i915 PSR
-    # to prevent resume hangs from s2idle/deep sleep.
-    # nvme_core.default_ps_max_latency_us=0  → disables NVMe power state transitions
-    # i915.enable_psr=0                      → disables Panel Self Refresh
+    # Ghost host stability kernel params:
+    #
+    # Intel (HP EliteBook 840 G8 — Tiger Lake i5):
+    #   nvme_core.default_ps_max_latency_us=0  → disables NVMe APST (prevents resume hangs)
+    #   i915.enable_psr=0                    → disables Panel Self Refresh (prevents resume hangs)
+    #
+    # AMD (HP EliteBook 845 G8 — Ryzen 7 PRO 5850U):
+    #   amd_pstate=passive                     → AMD P-State driver (modern frequency scaling)
+    #   amdgpu.dcdebugmask=0x10                → disable Panel Self Refresh if resume issues occur
     kernelParams = [
       "nvme_core.default_ps_max_latency_us=0"
       "i915.enable_psr=0"
+      # AMD: "amd_pstate=passive"
+      # AMD: "amdgpu.dcdebugmask=0x10"
     ];
   };
 

@@ -486,7 +486,7 @@ All shell tools are installed via Home Manager (not system-level) to control ini
 
 | Host | Hardware | Desktop? | Explicit imports | Notes |
 |---|---|---|---|---|
-| **ghost** | Intel/AMD, LUKS encrypted root | Yes | Desktop profile + `power.nix` | Plymouth graphical LUKS unlock. zramSwap, thermald, fstrim. ICC color profiles in `assets/icc/ghost/`. |
+|| **ghost** | HP EliteBook 840 G8 (Intel Tiger Lake i5) / *future: HP EliteBook 845 G8 (AMD Ryzen 7 PRO 5850U)*, LUKS encrypted root | Yes | Desktop profile + `power.nix` | Plymouth graphical LUKS unlock. zramSwap, fstrim. ICC color profiles in `assets/icc/ghost/`. Intel → AMD migration notes in host files. |
 | **titan** | AZW SER mini-PC, AMD GPU, LUKS encrypted root | Yes | Desktop profile + `sensors.nix` | Separate LUKS UUID from ghost. k10temp only (no it87 fan sensor — EC limitation). |
 | **minimal** | Generic | No | Core subset only | No GPU drivers, no desktop, no Plymouth, no audio. |
 | **server** | Headless | No | Core subset only | No desktop, minimal packages, no graphical boot. |

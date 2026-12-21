@@ -9,10 +9,12 @@
   # and add any it suggests to the list below.
   #
   boot.kernelModules = [
-    # Intel CPU temperature
+    # Intel CPU temperature (comment out if on AMD)
     # "coretemp"
 
-    # AMD CPU temperature (comment out coretemp if on AMD)
+    # AMD CPU temperature — Zen 3 (Ryzen 5000 series) and newer
+    # The k10temp driver covers Ryzen 7 PRO 5850U (Zen 3, 7nm).
+    # Uncomment this and comment out coretemp when switching to AMD.
     # "k10temp"
 
     # Common Super I/O chips for fan speed / voltage / motherboard sensors.
