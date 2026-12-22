@@ -368,6 +368,7 @@ in {
       # ═══════════════════════════════════════════════════════════════════════════
       map ctrl+shift+escape kitty_shell window
       map ctrl+shift+alt+i kitten unicode_input
+      map ctrl+period kitten unicode_input --tab=emoticons
       map ctrl+shift+o open_selected_path
       map ctrl+shift+backspace send_signal SIGINT
     '';
