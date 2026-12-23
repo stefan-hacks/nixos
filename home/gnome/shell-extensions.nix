@@ -134,9 +134,5 @@
       shortcut-search = ["<Alt>space"];
       show-panel-icon = true;
     };
-
-    "org/gnome/shell/extensions/vitals" = {
-      icon-style = 1;
-    };
   };
 }
