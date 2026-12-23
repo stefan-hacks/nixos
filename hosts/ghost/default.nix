@@ -1,3 +1,4 @@
+# ghost — HP EliteBook 845 (AMD Ryzen 7 PRO)
 {lib, ...}: {
   imports = [
     ./hardware-configuration.nix
@@ -7,20 +8,23 @@
 
   networking.hostName = "ghost";
 
+  # Load amdgpu in the initrd so Plymouth has the GPU for the LUKS prompt.
+  hardware.amdgpu.initrd.enable = true;
+
   boot = {
     # LUKS encrypted root — allow TRIM for SSD longevity.
     # The root device is declared in hardware-configuration.nix;
     # we only add allowDiscards here.
-    initrd.luks.devices."luks-1c4a048e-611a-4b00-a010-8d7ed256deca".allowDiscards = lib.mkDefault true;
+    initrd.luks.devices."luks-4e08630c-c58f-440f-a208-db12dfebca73".allowDiscards = lib.mkDefault true;
 
     # LUKS encrypted swap — allow TRIM.
-    initrd.luks.devices."luks-c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce" = {
-      device = "/dev/disk/by-uuid/c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce";
+    initrd.luks.devices."luks-fb0bbb77-5c5d-4f84-9a9f-a7a6eab311dd" = {
+      device = "/dev/disk/by-uuid/fb0bbb77-5c5d-4f84-9a9f-a7a6eab311dd";
       allowDiscards = true;
     };
 
     # Hibernate resume from swap LUKS device.
-    resumeDevice = "/dev/mapper/luks-c14d80da-6eb6-4b18-8bdb-e0fae8a1c7ce";
+    resumeDevice = "/dev/mapper/luks-fb0bbb77-5c5d-4f84-9a9f-a7a6eab311dd";
 
     # Modern initrd with systemd is the default in NixOS 26.11+
     # (scripted initrd has been removed).
@@ -29,21 +33,9 @@
     # Uses the default theme (spinner) showing a lock icon for LUKS unlock.
     plymouth.enable = true;
 
-    # Ghost host stability kernel params:
-    #
-    # Intel (HP EliteBook 840 G8 — Tiger Lake i5):
-    #   nvme_core.default_ps_max_latency_us=0  → disables NVMe APST (prevents resume hangs)
-    #   i915.enable_psr=0                    → disables Panel Self Refresh (prevents resume hangs)
-    #
-    # AMD (HP EliteBook 845 G8 — Ryzen 7 PRO 5850U):
-    #   amd_pstate=passive                     → AMD P-State driver (modern frequency scaling)
-    #   amdgpu.dcdebugmask=0x10                → disable Panel Self Refresh if resume issues occur
-    kernelParams = [
-      "nvme_core.default_ps_max_latency_us=0"
-      "i915.enable_psr=0"
-      # AMD: "amd_pstate=passive"
-      # AMD: "amdgpu.dcdebugmask=0x10"
-    ];
+    # Troubleshooting only — add to kernelParams if the symptom appears:
+    #   "amdgpu.dcdebugmask=0x10"                  flicker/freezes (disables Panel Self Refresh)
+    #   "nvme_core.default_ps_max_latency_us=0"    resume hangs (disables NVMe power saving)
   };
 
   # Compressed RAM swap — reduces SSD wear and improves responsiveness

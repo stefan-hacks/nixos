@@ -173,11 +173,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797901054,
-        "narHash": "sha256-osbW1jw6MWrCSJ68xArr5D7J2aTNmsdrA9Vny1Dl+9g=",
+        "lastModified": 1797976954,
+        "narHash": "sha256-0J3YvmSIVmCpAvz2aE2D3hwyAq7JtFhIyoKs/mRZOd4=",
         "owner": "Muddyblack",
         "repo": "nixdatifier",
-        "rev": "2086638b56454297a112b2339c6c6bb3ada7354f",
+        "rev": "2aa42f9f4613749f636aa046bb47c74039eeb5d2",
         "type": "github"
       },
       "original": {

@@ -1,24 +1,8 @@
-# Laptop power management — ghost host.
-#
-# Intel (HP EliteBook 840 G8 — Tiger Lake i5):
-#   thermald     → Intel thermal emergency throttling
-#   irqbalance   → IRQ balancing for asymmetric cores (Tiger Lake P-series)
-#
-# AMD (HP EliteBook 845 G8 — Ryzen 7 PRO 5850U):
-#   thermald is Intel-specific and NOT needed on AMD.
-#   power-profiles-daemon still works (GNOME power modes).
-#   For advanced AMD tuning, consider tuned or power-profiles-daemon.
-#
-# NOTE: thermald and power-profiles-daemon do NOT conflict.
-#   thermald      → Intel thermal emergency throttling
-#   p-p-daemon    → GNOME power mode switching (balanced/performance/battery)
+# Laptop power management — ghost host (AMD).
+# GNOME power modes are handled by power-profiles-daemon.
 _: {
   services = {
-    # Intel: thermald.enable = true;
-    # AMD:   thermald is not needed (no Intel DPTF).
-    # thermald.enable = true;
-
-    # IRQ balancing — useful on both Intel (asymmetric cores) and AMD.
+    # IRQ balancing across cores.
     irqbalance.enable = true;
 
     # Early OOM killer — prevents system hard-freeze under memory pressure.
