@@ -9,11 +9,6 @@ _: {
       support32Bit = true;
     };
     pulse.enable = true;
-    extraConfig.pipewire."10-disable-x11-bell"."context.modules" = [
-      {
-        name = "libpipewire-module-x11-bell";
-        flags = ["disabled"];
-      }
-    ];
+    extraConfig.pipewire."10-disable-x11-bell"."context.properties"."module.x11.bell" = false;
   };
 }
