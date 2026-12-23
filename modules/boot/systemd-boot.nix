@@ -1,5 +1,5 @@
 # systemd-boot EFI loader.
-_: {
+{lib, ...}: {
   boot.loader = {
     systemd-boot = {
       enable = true;

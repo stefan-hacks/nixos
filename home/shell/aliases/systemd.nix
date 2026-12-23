@@ -1,5 +1,5 @@
 # systemd and journal.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     fail = "systemctl --failed";
     timers = "systemctl list-timers";

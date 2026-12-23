@@ -1,4 +1,4 @@
 # Spread interrupts across CPU cores.
-_: {
+{lib, ...}: {
   services.irqbalance.enable = true;
 }

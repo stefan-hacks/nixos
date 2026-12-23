@@ -1,5 +1,5 @@
 # mDNS discovery of hosts and printers.
-_: {
+{lib, ...}: {
   services.avahi = {
     enable = true;
     nssmdns4 = true;

@@ -1,4 +1,4 @@
 # GitHub CLI.
-_: {
+{lib, ...}: {
   programs.gh.enable = true;
 }

@@ -1,4 +1,4 @@
 # Empty /tmp on every boot.
-_: {
+{lib, ...}: {
   boot.tmp.cleanOnBoot = true;
 }

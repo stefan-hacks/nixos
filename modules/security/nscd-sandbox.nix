@@ -1,5 +1,5 @@
 # Sandbox the name service cache daemon.
-_: {
+{lib, ...}: {
   systemd.services.nscd.serviceConfig = {
     ProtectKernelModules = true;
     ProtectKernelTunables = true;

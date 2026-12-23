@@ -1,5 +1,5 @@
 # Ban repeated failed logins.
-_: {
+{lib, ...}: {
   services.fail2ban = {
     enable = true;
     maxretry = 5;

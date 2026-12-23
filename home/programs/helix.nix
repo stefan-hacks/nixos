@@ -1,5 +1,5 @@
 # helix.nix — Home Manager helix configuration
-_: {
+{lib, ...}: {
   programs.helix = {
     enable = true;
     settings = {

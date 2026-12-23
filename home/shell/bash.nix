@@ -1,5 +1,5 @@
 # Bash history, completion and editing mode.
-_: {
+{lib, ...}: {
   programs.bash = {
     enable = true;
     enableCompletion = true;

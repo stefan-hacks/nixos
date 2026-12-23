@@ -1,5 +1,5 @@
 # Short names for applications.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     v = "vim";
     nv = "nvim";

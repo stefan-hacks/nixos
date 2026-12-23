@@ -1,4 +1,4 @@
 # Compressed swap in RAM.
-_: {
+{lib, ...}: {
   zramSwap.enable = true;
 }

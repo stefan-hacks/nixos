@@ -1,5 +1,5 @@
 # NetworkManager.
-_: {
+{lib, ...}: {
   networking = {
     networkmanager.enable = true;
     modemmanager.enable = false; # no WWAN hardware

@@ -1,5 +1,5 @@
 # Graphical additions (cli.nix comes from the base profile).
-_: {
+{lib, ...}: {
   imports = [
     ./gnome
     ./desktop/isle

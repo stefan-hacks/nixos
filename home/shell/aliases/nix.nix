@@ -1,5 +1,5 @@
 # Nix and NixOS.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     ncd = "cd \"$NIXCFG\"";
     nb = "nix build";
@@ -22,8 +22,8 @@ _: {
     nlint = "statix check";
     nfix = "statix fix";
     ndead = "deadnix";
-    nfmt = "nix fmt";
-    ncheck = "nix fmt && nix flake check";
+    nfmt = "alejandra $(find . -name '*.nix' -not -path './home/gnome/*' -not -path './.git/*' -not -path './result*/*') && bash .git/hooks/pre-commit";
+    ncheck = "alejandra $(find . -name '*.nix' -not -path './home/gnome/*' -not -path './.git/*' -not -path './result*/*') && deadnix --no-lambda-pattern-names . && statix check . && nix flake check";
     nconf = "nix config show";
     update = "nupgrade";
     nls = "nix profile list";

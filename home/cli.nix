@@ -1,5 +1,5 @@
 # Terminal environment, used on every host.
-_: {
+{lib, ...}: {
   imports = [
     ./shell
     ./programs/atuin.nix

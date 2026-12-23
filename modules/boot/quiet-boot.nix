@@ -1,5 +1,5 @@
 # Suppress kernel and systemd boot messages.
-_: {
+{lib, ...}: {
   boot.kernelParams = [
     "quiet"
     "systemd.show_status=auto"

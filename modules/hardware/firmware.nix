@@ -1,4 +1,4 @@
 # Device firmware, including unfree blobs.
-_: {
+{lib, ...}: {
   hardware.enableAllFirmware = true;
 }

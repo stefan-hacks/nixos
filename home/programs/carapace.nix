@@ -1,4 +1,4 @@
-_: {
+{lib, ...}: {
   programs.carapace = {
     enable = true;
     enableBashIntegration = true;

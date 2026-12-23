@@ -1,5 +1,5 @@
 # Alias groups, one file per subject.
-_: {
+{lib, ...}: {
   imports = [
     ./general.nix
     ./apps.nix

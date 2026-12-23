@@ -1,5 +1,5 @@
 # Environment variables that force colour output.
-_: {
+{lib, ...}: {
   environment = {
     # Environment variables — force color in standard tools
     sessionVariables = {

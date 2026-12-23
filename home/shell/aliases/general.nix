@@ -1,5 +1,5 @@
 # General shell aliases.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     sudo = "sudo "; # trailing space: aliases (colourify, ...) expand after sudo
     c = "clear";

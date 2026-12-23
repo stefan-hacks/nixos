@@ -1,6 +1,6 @@
 # Zellij terminal multiplexer — Home Manager module
 # Config lives in ./config.kdl and is symlinked to ~/.config/zellij/config.kdl
-_: {
+{lib, ...}: {
   programs.zellij = {
     enable = true;
   };

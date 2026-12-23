@@ -1,5 +1,5 @@
 # Terraform, Ansible and direnv.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     tf = "terraform";
     tfi = "terraform init";

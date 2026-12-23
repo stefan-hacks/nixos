@@ -1,4 +1,4 @@
 # Periodic SSD TRIM.
-_: {
+{lib, ...}: {
   services.fstrim.enable = true;
 }

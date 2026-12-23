@@ -1,5 +1,5 @@
 # eza in place of ls.
-_: let
+{lib, ...}: let
   base = "eza --icons=auto --git --group-directories-first";
 in {
   programs.bash.shellAliases = {

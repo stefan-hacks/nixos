@@ -1,5 +1,5 @@
 # Core editor options.
-_: {
+{lib, ...}: {
   programs.nvf.settings.vim = {
     viAlias = true;
     vimAlias = false;

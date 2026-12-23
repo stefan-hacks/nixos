@@ -1,5 +1,5 @@
 # server — headless
-_: {
+{lib, ...}: {
   imports = [
     ./hardware-configuration.nix
     ../../profiles/base.nix

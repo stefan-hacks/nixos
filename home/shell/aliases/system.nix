@@ -1,5 +1,5 @@
 # System inspection.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     cpuinfo = "lscpu";
     temp = "sensors";

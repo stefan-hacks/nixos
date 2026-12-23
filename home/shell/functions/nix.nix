@@ -1,5 +1,5 @@
 # Rebuild, deploy and inspection helpers. Flake path comes from $NH_FLAKE.
-_: {
+{lib, ...}: {
   programs.bash.initExtra = ''
     export NIXCFG="''${NIXCFG:-$HOME/.config/nixos}"
 

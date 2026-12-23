@@ -1,6 +1,6 @@
 # fastfetch.nix — Home Manager fastfetch system info
 # Catppuccin-Mocha color palette
-_: {
+{lib, ...}: {
   programs.fastfetch = {
     enable = true;
   };

@@ -1,7 +1,7 @@
 # atuin.nix — Home Manager atuin shell history
 # NOTE: enableBashIntegration is disabled here because bash.nix handles atuin
 # initialization manually.
-_: {
+{lib, ...}: {
   programs.atuin = {
     enable = true;
     enableBashIntegration = false;

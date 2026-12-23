@@ -1,4 +1,4 @@
 # Graphical boot splash and LUKS passphrase prompt.
-_: {
+{lib, ...}: {
   boot.plymouth.enable = true;
 }

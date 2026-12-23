@@ -1,5 +1,5 @@
 # Linux audit daemon and rules.
-_: {
+{lib, ...}: {
   security = {
     auditd.enable = true;
     audit = {

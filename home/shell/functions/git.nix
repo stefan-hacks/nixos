@@ -1,5 +1,5 @@
 # Commit-and-push and branch pruning.
-_: {
+{lib, ...}: {
   programs.bash.initExtra = ''
     gitup() { git add -A && git commit -m "''${*:-update}" && git push; }
 

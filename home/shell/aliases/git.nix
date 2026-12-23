@@ -1,5 +1,5 @@
 # Shell shortcuts for the git aliases.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     gs = "git s"; # git status -sb
     ga = "git a"; # git add

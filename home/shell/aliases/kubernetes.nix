@@ -1,5 +1,5 @@
 # kubectl, k9s and Helm.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     k = "kubectl";
     kg = "kubectl get";

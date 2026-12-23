@@ -1,5 +1,5 @@
 # bat-extras integration: help, man pages and previews.
-_: {
+{lib, ...}: {
   programs.bash.initExtra = ''
     # 'help' is a bash builtin — use 'g' instead
     # COLUMNS=999 prevents GNU coreutils from hard-wrapping at 80 cols

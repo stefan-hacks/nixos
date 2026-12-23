@@ -1,5 +1,5 @@
 # Git integration.
-_: {
+{lib, ...}: {
   programs.nvf.settings.vim = {
     git = {
       enable = true;

@@ -1,4 +1,4 @@
 # nixpkgs package set policy.
-_: {
+{lib, ...}: {
   nixpkgs.config.allowUnfree = true;
 }

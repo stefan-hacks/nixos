@@ -1,5 +1,5 @@
 # SSH server, keys only.
-_: {
+{lib, ...}: {
   services.openssh = {
     enable = true;
     openFirewall = true;

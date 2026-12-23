@@ -1,5 +1,5 @@
 # Interactive shell.
-_: {
+{lib, ...}: {
   imports = [
     ./environment.nix
     ./bash.nix

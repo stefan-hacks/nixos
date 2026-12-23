@@ -1,5 +1,5 @@
 # Language server and debugger behaviour.
-_: {
+{lib, ...}: {
   programs.nvf.settings.vim = {
     lsp = {
       enable = true;

@@ -1,5 +1,5 @@
 # Docker and Podman.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     dc = "docker compose";
     dcu = "docker compose up -d";

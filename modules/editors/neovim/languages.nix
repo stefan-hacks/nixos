@@ -1,5 +1,5 @@
 # Enabled languages.
-_: {
+{lib, ...}: {
   programs.nvf.settings.vim = {
     languages = {
       enableFormat = true;

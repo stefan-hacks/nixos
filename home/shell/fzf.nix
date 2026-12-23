@@ -1,5 +1,5 @@
 # fzf with Catppuccin Mocha colours.
-_: {
+{lib, ...}: {
   programs.fzf.enable = true;
 
   programs.bash.initExtra = ''

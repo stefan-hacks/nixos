@@ -1,4 +1,4 @@
 # Host firewall. Services open their own ports in their own modules.
-_: {
+{lib, ...}: {
   networking.firewall.enable = true;
 }

@@ -31,8 +31,8 @@ imports them; remove the import to turn one off.
 ```bash
 nsw            # switch this host        nbt   # apply on next boot
 ndr            # dry build               nupgrade  # update inputs and switch
-nix fmt        # format
-nix flake check
+nfmt           # alejandra + pre-commit normalisations
+ncheck         # alejandra, deadnix, statix, nix flake check
 ```
 
 Flakes only see files that git knows about, so `git add -A` after creating one.

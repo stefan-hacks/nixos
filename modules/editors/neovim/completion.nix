@@ -1,5 +1,5 @@
 # Completion and snippets.
-_: {
+{lib, ...}: {
   programs.nvf.settings.vim = {
     autocomplete = {
       nvim-cmp.enable = false;

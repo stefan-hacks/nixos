@@ -1,5 +1,5 @@
 # Journal, port, process and archive helpers.
-_: {
+{lib, ...}: {
   programs.bash.initExtra = ''
     jfu()       { sudo journalctl -fu "''${1:?usage: jfu <unit>}"; }
     portcheck() { nc -zv "''${1:?usage: portcheck <host> <port>}" "''${2:?}"; }

@@ -1,4 +1,4 @@
 # sudo policy.
-_: {
+{lib, ...}: {
   security.sudo.execWheelOnly = true;
 }

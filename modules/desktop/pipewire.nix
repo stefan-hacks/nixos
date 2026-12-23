@@ -1,5 +1,5 @@
 # Audio through PipeWire.
-_: {
+{lib, ...}: {
   security.rtkit.enable = true;
 
   services.pipewire = {

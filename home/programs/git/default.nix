@@ -1,5 +1,5 @@
 # Git identity, defaults and aliases.
-_: {
+{lib, ...}: {
   imports = [./lazy.nix];
 
   # ─────────────────────────────────────────────

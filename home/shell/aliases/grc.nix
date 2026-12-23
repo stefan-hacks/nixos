@@ -1,5 +1,5 @@
 # Colourised commands with preferred flags.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     df = "colourify df -hT --exclude-type=tmpfs --exclude-type=devtmpfs";
     free = "colourify free -h";

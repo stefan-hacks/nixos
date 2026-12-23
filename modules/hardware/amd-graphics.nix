@@ -1,5 +1,5 @@
 # AMD GPU (iGPU and dGPU): Mesa, early KMS and OpenCL.
-_: {
+{lib, ...}: {
   hardware = {
     graphics = {
       enable = true;

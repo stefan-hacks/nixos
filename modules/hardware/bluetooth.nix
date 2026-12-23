@@ -1,5 +1,5 @@
 # Bluetooth.
-_: {
+{lib, ...}: {
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;

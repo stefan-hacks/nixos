@@ -1,5 +1,5 @@
 # titan — AMD desktop mini-PC
-_: {
+{lib, ...}: {
   imports = [
     ./hardware-configuration.nix
     ../../profiles/desktop.nix

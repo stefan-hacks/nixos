@@ -1,5 +1,5 @@
 # Networking and SSH.
-_: {
+{lib, ...}: {
   programs.bash.shellAliases = {
     ports = "sudo ss -tulpn";
     lsock = "sudo lsof -i -P -n";

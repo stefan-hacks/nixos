@@ -1,5 +1,5 @@
 # Battery-powered additions.
-_: {
+{lib, ...}: {
   imports = [
     ../modules/system/irqbalance.nix
   ];

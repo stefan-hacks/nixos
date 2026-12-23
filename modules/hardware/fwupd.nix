@@ -1,4 +1,4 @@
 # Firmware updates via fwupdmgr.
-_: {
+{lib, ...}: {
   services.fwupd.enable = true;
 }
