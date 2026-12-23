@@ -22,19 +22,24 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@main
+        uses: cachix/install-nix-action@v32
         with:
-          extra-conf: |
+          extra_nix_config: |
             accept-flake-config = true
 
       - name: Setup Cachix
-        uses: cachix/cachix-action@v14
+        uses: cachix/cachix-action@v18
         with:
           name: stefan-hacks
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Lint and format checks
+        if: matrix.host == 'ghost'
+        run: |
+          nix build '.#checks.x86_64-linux.deadnix' '.#checks.x86_64-linux.formatting'
 
       - name: Build ${{ matrix.host }}
         run: |

@@ -1,5 +1,5 @@
 {
-  description = "NixOS fleet — Ghost, Titan, Minimal and Server (flakes + home-manager)";
+  description = "NixOS fleet: ghost, titan, minimal and server";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
@@ -61,90 +61,60 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-
-    # Disko — declarative disk partitioning for NixOS installs.
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = inputs @ {
+    self,
     nixpkgs,
-    home-manager,
     treefmt-nix,
     ...
   }: let
     system = "x86_64-linux";
+    pkgs = nixpkgs.legacyPackages.${system};
+    inherit (nixpkgs) lib;
 
-    mkHost = import ./lib/mkHost.nix {inherit inputs nixpkgs home-manager;};
+    mkHost = import ./lib/mkHost.nix {
+      inherit inputs;
+      username = "stefan-hacks";
+    };
 
-    treefmtEval = treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
+    treefmtEval = treefmt-nix.lib.evalModule pkgs {
       projectRootFile = "flake.nix";
       programs.alejandra.enable = true;
-      programs.deadnix = {
-        enable = true;
-        no-lambda-pattern-names = true;
-      };
+      # Generated files are left as their generators wrote them.
+      settings.global.excludes = ["hosts/*/hardware-configuration.nix" "home/gnome/*"];
     };
+
+    # Modules no host imports by default. Evaluated by `nix flake check` so they cannot rot.
+    optionalModules = [
+      ./modules/services/ollama.nix
+      ./modules/virtualisation/podman.nix
+      ./modules/virtualisation/dev-containers.nix
+      ./modules/virtualisation/k3s.nix
+    ];
   in {
+    nixosConfigurations = lib.genAttrs ["ghost" "titan" "minimal" "server"] mkHost;
+
     formatter.${system} = treefmtEval.config.build.wrapper;
 
-    nixosConfigurations = {
-      ghost = mkHost {
-        hostName = "ghost";
-        hostPath = ./hosts/ghost;
-        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/ghost.nix;
-      };
-
-      titan = mkHost {
-        hostName = "titan";
-        hostPath = ./hosts/titan;
-        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/titan.nix;
-      };
-
-      minimal = mkHost {
-        hostName = "minimal";
-        hostPath = ./hosts/minimal;
-        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/minimal.nix;
-      };
-
-      server = mkHost {
-        hostName = "server";
-        hostPath = ./hosts/server;
-        hmUserPath = ./user-level/home-manager/stefan-hacks/hosts/server.nix;
-      };
-    };
-
-    # Development shell with quality-check tools
-    devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShellNoCC {
+    devShells.${system}.default = pkgs.mkShellNoCC {
       name = "nixos-quality";
-      packages = with nixpkgs.legacyPackages.${system}; [
-        deadnix
-        statix
-        treefmtEval.config.build.wrapper
-      ];
-      shellHook = ''
-        echo "NixOS quality-check environment"
-        echo "  deadnix .       # scan for dead code"
-        echo "  statix check    # lint Nix code"
-        echo "  nix fmt         # auto-format all files"
-        echo "  nix flake check # evaluate all checks"
-      '';
+      packages = [pkgs.deadnix pkgs.statix treefmtEval.config.build.wrapper];
     };
 
-    # Flake checks — run automatically during `nix flake check`
-    checks.${system}.deadnix =
-      nixpkgs.legacyPackages.${system}.runCommand "deadnix-check"
-      {
-        nativeBuildInputs = [nixpkgs.legacyPackages.${system}.deadnix];
-      }
-      ''
-        cp -r ${./.} src
-        chmod -R +w src
-        cd src
-        deadnix --no-lambda-pattern-names --fail .
+    checks.${system} = {
+      formatting = treefmtEval.config.build.check self;
+
+      deadnix = pkgs.runCommand "deadnix-check" {nativeBuildInputs = [pkgs.deadnix];} ''
+        deadnix --no-lambda-pattern-names --fail ${self}
         touch $out
       '';
+
+      optional-modules = let
+        extended = self.nixosConfigurations.titan.extendModules {modules = optionalModules;};
+      in
+        pkgs.writeText "optional-modules-evaluate"
+        (builtins.unsafeDiscardStringContext extended.config.system.build.toplevel.drvPath);
+    };
   };
 }

@@ -2,14 +2,11 @@
 {lib, ...}: {
   imports = [
     ./hardware-configuration.nix
-    ../../lib/profiles/desktop.nix
-    ../../system-level/power.nix
+    ../../profiles/desktop.nix
+    ../../profiles/laptop.nix
   ];
 
   networking.hostName = "ghost";
-
-  # Load amdgpu in the initrd so Plymouth has the GPU for the LUKS prompt.
-  hardware.amdgpu.initrd.enable = true;
 
   boot = {
     # LUKS encrypted root — allow TRIM for SSD longevity.
@@ -26,22 +23,10 @@
     # Hibernate resume from swap LUKS device.
     resumeDevice = "/dev/mapper/luks-fb0bbb77-5c5d-4f84-9a9f-a7a6eab311dd";
 
-    # Modern initrd with systemd is the default in NixOS 26.11+
-    # (scripted initrd has been removed).
-
-    # Plymouth graphical boot splash + LUKS unlock prompt.
-    # Uses the default theme (spinner) showing a lock icon for LUKS unlock.
-    plymouth.enable = true;
-
     # Troubleshooting only — add to kernelParams if the symptom appears:
     #   "amdgpu.dcdebugmask=0x10"                  flicker/freezes (disables Panel Self Refresh)
     #   "nvme_core.default_ps_max_latency_us=0"    resume hangs (disables NVMe power saving)
   };
-
-  # Compressed RAM swap — reduces SSD wear and improves responsiveness
-  # under memory pressure. Complementary to the existing disk swap partition
-  # (still required for hibernation).
-  zramSwap.enable = true;
 
   system.stateVersion = "26.11";
 }
