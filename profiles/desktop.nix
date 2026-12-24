@@ -8,6 +8,7 @@
     ../modules/hardware/firmware.nix
     ../modules/hardware/bluetooth.nix
     ../modules/hardware/fstrim.nix
+    ../modules/hardware/fprintd-ghost.nix
     ../modules/hardware/epomaker-he60.nix
     ../modules/system/zram.nix
     ../modules/desktop/gnome.nix
