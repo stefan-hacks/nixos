@@ -67,15 +67,16 @@
       "locked": {
         "lastModified": 1798209101,
         "narHash": "sha256-iXe3frWl2emv45el77cer/VIe4nV1R+WMb5rpA0yy/0=",
-        "owner": "zickrian",
-        "repo": "isle",
+        "ref": "refs/tags/v1.9.2",
         "rev": "98c099a41293e083e301016a017a9e074b95316d",
-        "type": "github"
+        "revCount": 511,
+        "type": "git",
+        "url": "https://github.com/zickrian/isle"
       },
       "original": {
-        "owner": "zickrian",
-        "repo": "isle",
-        "type": "github"
+        "ref": "refs/tags/v1.9.2",
+        "type": "git",
+        "url": "https://github.com/zickrian/isle"
       }
     },
     "kitty-scrollback": {

@@ -58,9 +58,9 @@
     };
 
     # Upstream Isle — GNOME island extension + daemon.
-    # Provides nixosModules.default and homeManagerModules.default.
+    # Track the latest release tag. A cron job keeps this at the newest GitHub release.
     isle = {
-      url = "github:zickrian/isle";
+      url = "git+https://github.com/zickrian/isle?ref=refs/tags/v1.9.2";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
