@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798208381,
-        "narHash": "sha256-8BRzdU+guVWqhDxLH3xJo+HiUXVKJ4lXb8ag94E47R0=",
+        "lastModified": 1798209101,
+        "narHash": "sha256-iXe3frWl2emv45el77cer/VIe4nV1R+WMb5rpA0yy/0=",
         "owner": "zickrian",
         "repo": "isle",
-        "rev": "209a0f4c2d4048356135896fc10ec10733d16ccb",
+        "rev": "98c099a41293e083e301016a017a9e074b95316d",
         "type": "github"
       },
       "original": {
