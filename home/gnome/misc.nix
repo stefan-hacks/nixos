@@ -73,20 +73,6 @@
       enable-switchable-authentication = false;
     };
 
-    "org/gnome/pomodoro/preferences" = {
-      enabled-plugins = [ "sounds" "dark-theme" ];
-    };
-
-    "org/gnome/pomodoro/state" = {
-      timer-date = "2026-10-18T16:14:55+0000";
-      timer-elapsed = 0.0;
-      timer-paused = false;
-      timer-score = 0.0;
-      timer-state = "null";
-      timer-state-date = "2026-10-18T16:14:55+0000";
-      timer-state-duration = 0.0;
-    };
-
     "org/gnome/software" = {
       check-timestamp = lib.hm.gvariant.mkInt64 1798025475;
       first-run = false;

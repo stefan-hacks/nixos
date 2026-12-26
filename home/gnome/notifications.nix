@@ -6,7 +6,7 @@
 {
   dconf.settings = {
     "org/gnome/desktop/notifications" = {
-      application-children = [ "firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel" "discord" "org-gnome-pomodoro" "org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany" "mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software" "com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" ];
+      application-children = [ "firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel" "discord" "org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany" "mullvad-vpn" "org-gnome-software" "com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" ];
       show-banners = true;
     };
 
@@ -90,10 +90,6 @@
       application-id = "org.gnome.Epiphany.desktop";
     };
 
-    "org/gnome/desktop/notifications/application/org-gnome-evolution-alarm-notify" = {
-      application-id = "org.gnome.Evolution-alarm-notify.desktop";
-    };
-
     "org/gnome/desktop/notifications/application/org-gnome-extensions" = {
       application-id = "org.gnome.Extensions.desktop";
     };
@@ -112,10 +108,6 @@
 
     "org/gnome/desktop/notifications/application/org-gnome-papers" = {
       application-id = "org.gnome.Papers.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/org-gnome-pomodoro" = {
-      application-id = "org.gnome.Pomodoro.desktop";
     };
 
     "org/gnome/desktop/notifications/application/org-gnome-settings" = {

@@ -84,15 +84,19 @@
       settings.global.excludes = ["hosts/*/hardware-configuration.nix" "home/gnome/*"];
     };
 
+    hostNames = lib.attrNames (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts));
+
     # Modules no host imports by default. Evaluated by `nix flake check` so they cannot rot.
     optionalModules = [
       ./modules/services/ollama.nix
       ./modules/virtualisation/podman.nix
       ./modules/virtualisation/dev-containers.nix
       ./modules/virtualisation/k3s.nix
+      ./modules/virtualisation/k3s-nginx-demo.nix
     ];
   in {
-    nixosConfigurations = lib.genAttrs ["ghost" "titan" "minimal" "server"] mkHost;
+    # Every directory in hosts/ is a host.
+    nixosConfigurations = lib.genAttrs hostNames mkHost;
 
     formatter.${system} = treefmtEval.config.build.wrapper;
 
@@ -107,6 +111,19 @@
       deadnix = pkgs.runCommand "deadnix-check" {nativeBuildInputs = [pkgs.deadnix];} ''
         deadnix --no-lambda-pattern-names --fail ${self}
         touch $out
+      '';
+
+      # A module nothing imports does nothing, so fail when one is orphaned.
+      no-orphan-modules = pkgs.runCommand "no-orphan-modules" {} ''
+        cd ${self}
+        status=0
+        for file in $(find modules -name '*.nix'); do
+          grep -rqF "$file" profiles hosts flake.nix && continue
+          grep -qF "./$(basename "$file")" "$(dirname "$file")/default.nix" 2>/dev/null && continue
+          echo "orphaned module: $file"
+          status=1
+        done
+        [ $status -eq 0 ] && touch $out
       '';
 
       optional-modules = let

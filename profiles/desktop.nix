@@ -30,10 +30,23 @@
     ../modules/packages/formatters.nix
     ../modules/packages/linters.nix
     ../modules/packages/infrastructure.nix
-    ../modules/packages/desktop-apps.nix
     ../modules/packages/wireshark.nix
-    ../modules/packages/media.nix
-    ../modules/packages/extras.nix
+    ../modules/desktop/terminal.nix
+    ../modules/apps/office.nix
+    ../modules/apps/communication.nix
+    ../modules/apps/media-players.nix
+    ../modules/apps/downloads.nix
+    ../modules/apps/disk-utilities.nix
+    ../modules/apps/system-monitor.nix
+    ../modules/apps/camera.nix
+    ../modules/apps/remote-desktop.nix
+    ../modules/apps/onepassword.nix
+    ../modules/apps/localsend.nix
+    ../modules/packages/media-processing.nix
+    ../modules/packages/hardware-diagnostics.nix
+    ../modules/packages/ai-tools.nix
+    ../modules/packages/terminal-toys.nix
+    ../modules/packages/productivity.nix
   ];
 
   home-manager.users.${username}.imports = [../home/desktop.nix];

@@ -24,23 +24,6 @@
       strip-text = true;
     };
 
-    "org/gnome/shell/extensions/dynamic-music-pill" = {
-      edge-margin = 5;
-      enable-shadow = false;
-      enable-transparency = true;
-      playback-history = "[{\"title\":\"enhaoswen/Tide-island: Tide Island is a smooth, lightweight, and flexible interactive island for Hyprland.\",\"artist\":\"\",\"artUrl\":\"\",\"time\":1795301497738,\"avgColor\":null}]";
-      popup-hide-on-leave = true;
-      popup-show-visualizer = true;
-      popup-vinyl-rotate = false;
-      show-pill-border = false;
-      sync-accent-color = true;
-      target-container = 2;
-      visualizer-bar-width = 3;
-      visualizer-bars = 16;
-      visualizer-padding = 4;
-      visualizer-style = 3;
-    };
-
     "org/gnome/shell/extensions/isle" = {
       alert-bluetooth-battery = true;
       app-usage = true;
@@ -95,19 +78,6 @@
       update-shown = "1.8.0";
       voice-shortcut = [ "<Control><Alt>a" ];
       weather-city = "bedford";
-    };
-
-    "org/gnome/shell/extensions/pomodoro-timer" = {
-      focus-saved-event-sounds = "";
-      focus-saved-show-banners = "";
-      focus-saved-wallpaper-uri = "";
-      focus-saved-wallpaper-uri-dark = "";
-      session-completed-intervals = 0;
-      session-interval-type = "work";
-      session-remaining-time = 1500;
-      session-started = false;
-      session-state = "idle";
-      use-system-theme = true;
     };
 
     "org/gnome/shell/extensions/quake-terminal" = {

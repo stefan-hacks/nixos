@@ -9,15 +9,35 @@ on:
   workflow_dispatch:
 
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    outputs:
+      hosts: ${{ steps.hosts.outputs.hosts }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            accept-flake-config = true
+      - name: Setup Cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: stefan-hacks
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - name: Lint, format and orphan checks
+        run: |
+          nix build .#checks.x86_64-linux.{deadnix,formatting,no-orphan-modules,optional-modules}
+      - name: List hosts
+        id: hosts
+        run: |
+          echo "hosts=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        host:
-          - ghost
-          - titan
-          - minimal
-          - server
+        host: ${{ fromJSON(needs.checks.outputs.hosts) }}
       fail-fast: false
 
     steps:
@@ -35,11 +55,6 @@ jobs:
         with:
           name: stefan-hacks
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-
-      - name: Lint and format checks
-        if: matrix.host == 'ghost'
-        run: |
-          nix build '.#checks.x86_64-linux.deadnix' '.#checks.x86_64-linux.formatting'
 
       - name: Build ${{ matrix.host }}
         run: |

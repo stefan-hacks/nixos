@@ -1,9 +1,5 @@
 # ghost — HP EliteBook 845 (AMD Ryzen 7 PRO)
-{
-  lib,
-  username,
-  ...
-}: {
+{lib, ...}: {
   imports = [
     ./hardware-configuration.nix
     ../../profiles/desktop.nix
@@ -11,11 +7,6 @@
   ];
 
   networking.hostName = "ghost";
-
-  # Load the gitignored Evolution settings locally on this host only.
-  home-manager.users.${username}.imports = lib.optional (
-    builtins.pathExists "/home/${username}/.config/nixos/home/gnome/evolution.nix"
-  ) "/home/${username}/.config/nixos/home/gnome/evolution.nix";
 
   boot = {
     # LUKS encrypted root — allow TRIM for SSD longevity.

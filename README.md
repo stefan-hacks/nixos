@@ -16,6 +16,7 @@ flake.nix            inputs, hosts, formatter, checks
 lib/mkHost.nix       builds one host
 hosts/<name>/        only what is unique to that machine
 profiles/            base, desktop, laptop: lists of imports
+modules/apps/        graphical applications, one subject per file
 modules/             one system per file, grouped by area
 home/                Home Manager: cli.nix (all hosts), desktop.nix (graphical)
 users/               login accounts
@@ -47,8 +48,17 @@ Not imported by default. Add to a host's `imports`:
 | `modules/virtualisation/podman.nix` | Podman with Docker compatibility |
 | `modules/virtualisation/dev-containers.nix` | Debian (:2222) and Rocky (:2223) containers; needs podman.nix |
 | `modules/virtualisation/k3s.nix` | single-node Kubernetes |
+| `modules/virtualisation/k3s-nginx-demo.nix` | example workload; needs k3s.nix |
 
 `nix flake check` evaluates them so they stay valid.
+
+## Adding things
+
+- Host: create `hosts/<name>/` with `default.nix` and `hardware-configuration.nix`.
+  The flake and CI pick it up.
+- Module: create the file, then import it from a profile or host.
+  `nix flake check` fails on a module nothing imports.
+- Hardware fixes for one machine are imported by that host, never by a profile.
 
 ## Before installing on a machine
 
