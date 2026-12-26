@@ -23,6 +23,9 @@
     qbittorrent
     localsend
     gnome-connections
+    cine
+    impression
+    resources
     _1password-cli
     _1password-gui
   ];
