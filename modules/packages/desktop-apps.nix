@@ -10,9 +10,12 @@
     onlyoffice-desktopeditors
     discord
     element-desktop
-    karere
+    whatsie
+    resources
+    cine
     vlc
     shortwave
+    impression
     jellyfin-media-player
     parabolic
     soundconverter
