@@ -5,6 +5,7 @@
     fastfetch
     cpufetch
     lsof
+    dmidecode
     pciutils
     usbutils
     lm_sensors
