@@ -8,6 +8,7 @@
     "org/gnome/Console" = {
       custom-font = "JetBrainsMono Nerd Font Mono 11";
       ignore-scrollback-limit = true;
+      last-window-fullscreen = false;
       last-window-maximised = true;
       last-window-size = lib.hm.gvariant.mkTuple [ 732 528 ];
       use-system-font = false;

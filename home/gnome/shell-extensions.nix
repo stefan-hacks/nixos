@@ -93,6 +93,7 @@
       top-bar-style = "glass";
       track-peek = true;
       update-shown = "1.8.0";
+      voice-shortcut = [ "<Control><Alt>a" ];
       weather-city = "bedford";
     };
 

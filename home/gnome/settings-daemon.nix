@@ -6,7 +6,7 @@
 {
   dconf.settings = {
     "org/gnome/control-center" = {
-      last-panel = "sound";
+      last-panel = "online-accounts";
       window-state = lib.hm.gvariant.mkTuple [ 980 640 false ];
     };
 
@@ -60,6 +60,10 @@
 
     "org/gnome/settings-daemon/global-shortcuts/hermes" = {
       shortcuts = [ (lib.hm.gvariant.mkTuple [ "9E977326B32C7DE4C1D63DB9F1339B88-Ctrl+Shift+Space" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control>3" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Hermes shortcut: Ctrl+Shift+Space") ]) ] ]) ];
+    };
+
+    "org/gnome/settings-daemon/global-shortcuts/org.gnome.GPaste.Daemon" = {
+      shortcuts = [ (lib.hm.gvariant.mkTuple [ "launch-ui" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>g" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Launch UI") ]) ] ]) (lib.hm.gvariant.mkTuple [ "show-history" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>h" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Show History") ]) ] ]) (lib.hm.gvariant.mkTuple [ "make-password" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>s" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Convert to Password") ]) ] ]) (lib.hm.gvariant.mkTuple [ "upload" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>u" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Upload to Pastebin") ]) ] ]) (lib.hm.gvariant.mkTuple [ "pop" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>v" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Pop from History") ]) ] ]) (lib.hm.gvariant.mkTuple [ "sync-clipboard-to-primary" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>o" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Sync Clipboard to Primary") ]) ] ]) (lib.hm.gvariant.mkTuple [ "sync-primary-to-clipboard" [ (lib.hm.gvariant.mkDictionaryEntry [ "shortcuts" (lib.hm.gvariant.mkVariant [ "<Control><Alt>p" ]) ]) (lib.hm.gvariant.mkDictionaryEntry [ "description" (lib.hm.gvariant.mkVariant "Sync Primary to Clipboard") ]) ] ]) ];
     };
 
     "org/gnome/settings-daemon/plugins/color" = {

@@ -6,7 +6,7 @@
 {
   dconf.settings = {
     "org/gnome/desktop/notifications" = {
-      application-children = [ "firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel""discord" "org-gnome-pomodoro""org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany""mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software""com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" ];
+      application-children = [ "firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel" "discord" "org-gnome-pomodoro" "org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany" "mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software" "com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" ];
       show-banners = true;
     };
 
@@ -140,6 +140,10 @@
 
     "org/gnome/desktop/notifications/application/org-mozilla-firefox" = {
       application-id = "org.mozilla.firefox.desktop";
+    };
+
+    "org/gnome/desktop/notifications/application/org-qbittorrent-qbittorrent" = {
+      application-id = "org.qbittorrent.qBittorrent.desktop";
     };
 
     "org/gnome/desktop/notifications/application/virt-manager" = {

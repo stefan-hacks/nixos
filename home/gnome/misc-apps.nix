@@ -12,11 +12,15 @@
     };
 
     "org/gnome/GPaste" = {
+      experimental-meta-daemon = true;
+      extension-paused = false;
       growing-lines = true;
       images-support = true;
       min-text-item-size = lib.hm.gvariant.mkUint64 6;
       open-centered = true;
       primary-to-history = true;
+      storage-backend = "none";
+      storage-backend-revision = lib.hm.gvariant.mkUint64 3;
       synchronize-clipboards = true;
       track-changes = true;
       track-extension-state = true;
