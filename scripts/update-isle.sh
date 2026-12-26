@@ -32,10 +32,10 @@ echo "isle-updater: bumping isle $CURRENT -> $LATEST"
 sed -i "s|refs/tags/${CURRENT}|refs/tags/${LATEST}|" "$FLAKE"
 
 cd "$REPO_DIR"
-nix flake lock --update-input isle
+nix flake lock --update-input isle --accept-flake-config
 
 # Validate the new input before committing.
-if ! nix flake check; then
+if ! nix flake check --accept-flake-config; then
   echo "isle-updater: nix flake check failed; reverting flake changes" >&2
   git checkout -- "$FLAKE" "$LOCK"
   exit 1

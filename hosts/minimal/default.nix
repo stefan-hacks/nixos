@@ -3,6 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../profiles/base.nix
+    ../../modules/system/ssd.nix
   ];
 
   networking.hostName = "minimal";

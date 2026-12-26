@@ -7,6 +7,7 @@
     ../modules/system/locale.nix
     ../modules/system/logrotate.nix
     ../modules/system/earlyoom.nix
+    ../modules/system/journald.nix
     ../modules/boot/tmp-cleanup.nix
     ../modules/hardware/fwupd.nix
     ../modules/nix/nix-settings.nix

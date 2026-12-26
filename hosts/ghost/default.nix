@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ../../profiles/desktop.nix
     ../../profiles/laptop.nix
+    ../../modules/system/ssd.nix
   ];
 
   networking.hostName = "ghost";

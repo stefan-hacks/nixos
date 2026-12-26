@@ -98,39 +98,15 @@
     # Every directory in hosts/ is a host.
     nixosConfigurations = lib.genAttrs hostNames mkHost;
 
+    checks.${system} = import ./checks {
+      inherit self pkgs treefmtEval optionalModules;
+    };
+
     formatter.${system} = treefmtEval.config.build.wrapper;
 
     devShells.${system}.default = pkgs.mkShellNoCC {
       name = "nixos-quality";
       packages = [pkgs.deadnix pkgs.statix treefmtEval.config.build.wrapper];
-    };
-
-    checks.${system} = {
-      formatting = treefmtEval.config.build.check self;
-
-      deadnix = pkgs.runCommand "deadnix-check" {nativeBuildInputs = [pkgs.deadnix];} ''
-        deadnix --no-lambda-pattern-names --fail ${self}
-        touch $out
-      '';
-
-      # A module nothing imports does nothing, so fail when one is orphaned.
-      no-orphan-modules = pkgs.runCommand "no-orphan-modules" {} ''
-        cd ${self}
-        status=0
-        for file in $(find modules -name '*.nix'); do
-          grep -rqF "$file" profiles hosts flake.nix && continue
-          grep -qF "./$(basename "$file")" "$(dirname "$file")/default.nix" 2>/dev/null && continue
-          echo "orphaned module: $file"
-          status=1
-        done
-        [ $status -eq 0 ] && touch $out
-      '';
-
-      optional-modules = let
-        extended = self.nixosConfigurations.titan.extendModules {modules = optionalModules;};
-      in
-        pkgs.writeText "optional-modules-evaluate"
-        (builtins.unsafeDiscardStringContext extended.config.system.build.toplevel.drvPath);
     };
   };
 }

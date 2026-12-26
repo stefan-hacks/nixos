@@ -3,6 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../profiles/desktop.nix
+    ../../modules/system/ssd.nix
   ];
 
   networking.hostName = "titan";
