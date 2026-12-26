@@ -6,7 +6,7 @@
 {
   dconf.settings = {
     "org/gnome/desktop/notifications" = {
-      application-children = [ "firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel" "de-haeckerfelix-shortwave" "discord" "org-gnome-pomodoro" "com-ktechpit-whatsie" "org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany" "org-gnome-evolution" "mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software" "com-onepassword-onepassword" "com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" ];
+      application-children = [ "firefox" "org-gnome-console" "org-gnome-characters" "gnome-about-panel" "gnome-power-panel""discord" "org-gnome-pomodoro""org-gnome-nautilus" "chromium-browser" "1password" "org-gnome-papers" "org-gnome-loupe" "gnome-printers-panel" "org-gnome-extensions" "org-gnome-shell-extensions" "virt-manager" "mpv" "org-mozilla-firefox" "org-gnome-settings" "org-gnome-epiphany""mullvad-vpn" "org-gnome-evolution-alarm-notify" "org-gnome-software""com-usebottles-bottles" "org-gnome-contacts" "org-gnome-calendar" "org-gnome-shell-calendarserver" ];
       show-banners = true;
     };
 
@@ -18,28 +18,12 @@
       application-id = "chromium-browser.desktop";
     };
 
-    "org/gnome/desktop/notifications/application/com-discordapp-discord" = {
-      application-id = "com.discordapp.Discord.desktop";
-    };
-
     "org/gnome/desktop/notifications/application/com-github-wwmm-easyeffects" = {
       application-id = "com.github.wwmm.easyeffects.desktop";
     };
 
-    "org/gnome/desktop/notifications/application/com-ktechpit-whatsie" = {
-      application-id = "com.ktechpit.whatsie.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/com-onepassword-onepassword" = {
-      application-id = "com.onepassword.OnePassword.desktop";
-    };
-
     "org/gnome/desktop/notifications/application/com-usebottles-bottles" = {
       application-id = "com.usebottles.bottles.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/de-haeckerfelix-shortwave" = {
-      application-id = "de.haeckerfelix.Shortwave.desktop";
     };
 
     "org/gnome/desktop/notifications/application/discord" = {
@@ -70,10 +54,6 @@
       application-id = "im.riot.Riot.desktop";
     };
 
-    "org/gnome/desktop/notifications/application/io-github-diegopvlk-cine" = {
-      application-id = "io.github.diegopvlk.Cine.desktop";
-    };
-
     "org/gnome/desktop/notifications/application/kew" = {
       application-id = "kew.desktop";
     };
@@ -84,14 +64,6 @@
 
     "org/gnome/desktop/notifications/application/mullvad-vpn" = {
       application-id = "mullvad-vpn.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/net-cozic-joplin-desktop" = {
-      application-id = "net.cozic.joplin_desktop.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/net-donnybeelo-convey" = {
-      application-id = "net.donnybeelo.Convey.desktop";
     };
 
     "org/gnome/desktop/notifications/application/nixdatifier" = {
@@ -120,10 +92,6 @@
 
     "org/gnome/desktop/notifications/application/org-gnome-evolution-alarm-notify" = {
       application-id = "org.gnome.Evolution-alarm-notify.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/org-gnome-evolution" = {
-      application-id = "org.gnome.Evolution.desktop";
     };
 
     "org/gnome/desktop/notifications/application/org-gnome-extensions" = {
@@ -170,24 +138,8 @@
       application-id = "org.libreoffice.LibreOffice.writer.desktop";
     };
 
-    "org/gnome/desktop/notifications/application/org-libreoffice-libreoffice" = {
-      application-id = "org.libreoffice.LibreOffice.desktop";
-    };
-
     "org/gnome/desktop/notifications/application/org-mozilla-firefox" = {
       application-id = "org.mozilla.firefox.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/org-nickvision-tubeconverter" = {
-      application-id = "org.nickvision.tubeconverter.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/org-onlyoffice-desktopeditors" = {
-      application-id = "org.onlyoffice.desktopeditors.desktop";
-    };
-
-    "org/gnome/desktop/notifications/application/org-videolan-vlc" = {
-      application-id = "org.videolan.VLC.desktop";
     };
 
     "org/gnome/desktop/notifications/application/virt-manager" = {

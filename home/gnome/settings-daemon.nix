@@ -14,10 +14,6 @@
       last-folder-path = "/home/stefan-hacks/Downloads/docs";
     };
 
-    "org/gnome/portal/filechooser/com.ktechpit.whatsie" = {
-      last-folder-path = "/home/stefan-hacks/Documents";
-    };
-
     "org/gnome/portal/filechooser/com.usebottles.bottles" = {
       last-folder-path = "/home/stefan-hacks/windows_programs";
     };
@@ -36,10 +32,6 @@
 
     "org/gnome/portal/filechooser/look" = {
       last-folder-path = "/home/stefan-hacks/.config/nixos/assets/wallpapers";
-    };
-
-    "org/gnome/portal/filechooser/net.cozic.joplin_desktop" = {
-      last-folder-path = "/home/stefan-hacks/workspace";
     };
 
     "org/gnome/portal/filechooser/net.donnybeelo.Convey" = {

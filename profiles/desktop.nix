@@ -18,7 +18,6 @@
     ../modules/desktop/fonts.nix
     ../modules/desktop/browsers.nix
     ../modules/desktop/clipboard.nix
-    ../modules/desktop/flatpak.nix
     ../modules/input/kanata/default.nix
     ../modules/input/kanata/resume.nix
     ../modules/editors/neovim/default.nix

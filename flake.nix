@@ -37,10 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak = {
-      url = "github:gmodena/nix-flatpak/latest";
-    };
-
     vellum = {
       url = "github:blackhat-7/vellum.nvim";
       flake = false;
