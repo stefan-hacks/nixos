@@ -3,9 +3,34 @@
   programs.nvf.settings.vim = {
     theme = {
       enable = true;
-      name = "catppuccin";
-      style = "mocha";
-      transparent = false;
+      # New schema: `default` picks which enabled theme to activate;
+      # `themes.<name>` declares the theme and its style/transparent;
+      # `vim.theme.<name>.integrations` declares which plugins catppuccin colours.
+      default = "catppuccin";
+      themes.catppuccin = {
+        enable = true;
+        setupOpts = {
+          style = "mocha";
+          transparent = false;
+        };
+      };
+      # Integrations previously auto-enabled by the legacy `name = "catppuccin"`
+      # path. Skipped on purpose: lsp_saga (trouble.nvim replaces it), noice
+      # (explicitly disabled — Kitty renders artefacts), nvimtree (neo-tree
+      # replaces it).
+      catppuccin.integrations = {
+        alpha.enable = true;
+        bufferline.enable = true;
+        fidget.enable = true;
+        gitsigns.enable = true;
+        hop.enable = true;
+        leap.enable = true;
+        navic.enable = true;
+        notify.enable = true;
+        telescope.enable = true;
+        treesitter_context.enable = true;
+        which_key.enable = true;
+      };
     };
     statusline.lualine = {
       enable = true;
