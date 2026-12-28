@@ -10,6 +10,10 @@
   networking.hostName = "ghost";
 
   boot = {
+    # S3 deep sleep instead of s2idle (Modern Standby). The AMD BIOS exposes
+    # both, and s2idle drains 5-10%/h while still tearing down WiFi — useless.
+    kernelParams = ["mem_sleep_default=deep"];
+
     # LUKS encrypted root — allow TRIM for SSD longevity.
     # The root device is declared in hardware-configuration.nix;
     # we only add allowDiscards here.
