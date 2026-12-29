@@ -83,6 +83,29 @@
     round3 = x: (builtins.floor (x * 1000.0)) / 1000.0;
   in "${toString (round3 (r / 255.0))}, ${toString (round3 (g / 255.0))}, ${toString (round3 (b / 255.0))}";
 
+  # logo-glitch.py produces *opaque* PNGs flattened onto a background color
+  # (its source: `frame = Image.new("RGB", (lw + 2 * pad, lh), background)`).
+  # Without a chaseScheme the script defaults that background to (0,0,0) —
+  # which would cover Plymouth's `Window.SetBackgroundTopColor(0.121…)`
+  # during the glitch burst. To keep `chaseBackground` ("1f1e23" by default)
+  # through the burst, we hand logo-glitch.py the same colours.json shape
+  # that logo-scheme.py would, just with the theme BG. The neon accents
+  # stay as the upstream's hardcoded cyberpunk cyan + pink — those *are*
+  # the "glitch with the theme" colors.
+  chaseThemeColoursJson =
+    if schemeFile == null
+    then
+      pkgs.writeText "chase-theme-colours.json" (builtins.toJSON {
+        background = [
+          (lib.fromHexString (lib.substring 0 2 chaseBgHex))
+          (lib.fromHexString (lib.substring 2 2 chaseBgHex))
+          (lib.fromHexString (lib.substring 4 2 chaseBgHex))
+        ];
+        # Upstream's logo-glitch.py NEON constant.
+        neon = [[0 170 255] [255 42 109]];
+      })
+    else null;
+
   # Build a plymouth chase theme package using upstream's scripts but our logomark.
   mkChase = {
     name,
@@ -151,7 +174,11 @@
         ${lib.optionalString (glitch > 0) ''
           ${python}/bin/python3 -I ${upstreamSrc}/plymouth-nixos-chase/logo-glitch.py \
               frames glitched ${toString glitch} 1 \
-              ${lib.optionalString (schemeFile != null) "scheme/colours.json"}
+              ${
+            if schemeFile != null
+            then "scheme/colours.json"
+            else toString chaseThemeColoursJson
+          }
           rm -r frames
           mv glitched frames
         ''}

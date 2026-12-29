@@ -34,11 +34,12 @@
     # `loglevel=0` in kernelParams (you can see it in the merged list).
     consoleLogLevel = 0;
 
-    # Boot splash: clean chase animation (no glitch burst).
-    # Background defaults to a dark grey (chaseBackground = "1f1e23")
-    # instead of pure black. Logo is the no-text logomark.
+    # Boot splash: chase animation with the cyberpunk glitch burst. Colors
+    # stay the same (dark grey background, logo's native white/blue
+    # gradient on the lambdas — chaseBackground = "1f1e23", no
+    # chaseScheme). The glitch's own red/cyan is added on top.
     plymouth = {
-      chaseTheme = "nixos-chase";
+      chaseTheme = "nixos-chase-glitch";
       chaseHeight = 320;
       chaseTrail = 4;
     };
