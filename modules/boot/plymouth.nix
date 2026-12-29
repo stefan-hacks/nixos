@@ -18,8 +18,11 @@
 #   * chaseTheme      "nixos-chase" (clean) or "nixos-chase-glitch"
 #   * chaseHeight     logo height in pixels (default 400)
 #   * chaseTrail      lit lambda + this many glow behind (default 2; try 4)
-#   * chaseScheme     null (white-on-black) | base16-schemes name | .yaml
-#                     path | Stylix colours attrset (config.lib.stylix.colors)
+#   * chaseBackground hex colour (no #) for the splash background; only
+#                     applies when chaseScheme is null. Default is a dark
+#                     grey that matches the wallpaper's palette.
+#   * chaseScheme     null (default → logo on chaseBackground) |
+#                     base16-schemes name | .yaml path | Stylix attrset
 {
   config,
   inputs,
@@ -61,6 +64,25 @@
     then "${pkgs.base16-schemes}/share/themes/${scheme}.yaml"
     else throw "plymouth chaseScheme ${builtins.toJSON scheme} is not null, a base16-schemes name, a path, or a base00..base0F attrset";
 
+  # chaseBackground → ("1f1e23", "0.122, 0.118, 0.137"). The Plymouth
+  # script takes both forms (background_hex is used for the panel, background
+  # is the normalized RGB triple for the script).
+  chaseBgHex = let
+    v = config.boot.plymouth.chaseBackground;
+    h = lib.removePrefix "#" (lib.toLower v);
+  in
+    if builtins.stringLength h == 6
+    then h
+    else throw "plymouth chaseBackground ${v} is not a 6-digit hex colour (try \"1f1e23\" or \"#1f1e23\")";
+
+  chaseBgRgb = let
+    h = chaseBgHex;
+    r = lib.fromHexString (lib.substring 0 2 h);
+    g = lib.fromHexString (lib.substring 2 2 h);
+    b = lib.fromHexString (lib.substring 4 2 h);
+    round3 = x: (builtins.floor (x * 1000.0)) / 1000.0;
+  in "${toString (round3 (r / 255.0))}, ${toString (round3 (g / 255.0))}, ${toString (round3 (b / 255.0))}";
+
   # Build a plymouth chase theme package using upstream's scripts but our logomark.
   mkChase = {
     name,
@@ -96,10 +118,11 @@
         ${
           if schemeFile == null
           then ''
-            # No recolour: keep the logo's own colours on black.
+            # No recolour: keep the logo's own colours. Background defaults
+            # to dark grey (chaseBackground) instead of pure black.
             cat ${logomark} > logo.svg
             tight_viewBox logo.svg
-            background_hex=000000 background="0, 0, 0" text="1, 1, 1"
+            background_hex=${chaseBgHex} background="${chaseBgRgb}" text="1, 1, 1"
             label="0.7, 0.7, 0.7" error="1, 0.2, 0.2" message="1, 0.75, 0.2"
             logo_file=$PWD/logo.svg
           ''
@@ -226,13 +249,26 @@ in {
       example = "catppuccin-mocha";
       description = ''
         Recolor the splash with a base16 color scheme instead of the logo's
-        native gradient on black. Accepts a name from nixpkgs'
+        native gradient on `chaseBackground`. Accepts a name from nixpkgs'
         `base16-schemes`, a path to a base16 yaml file, or an attrset with
         `base00`..`base0F` keys (the shape Stylix uses — set
         `boot.plymouth.chaseScheme = config.lib.stylix.colors;` to pick up
         your wallpaper's colours).
 
-        `null` keeps the original gradient on black.
+        `null` keeps the original gradient on `chaseBackground`.
+      '';
+    };
+
+    chaseBackground = mkOption {
+      type = types.str;
+      default = "1f1e23";
+      example = "#2b2b2b";
+      description = ''
+        Hex colour (with or without the leading `#`) for the splash
+        background, used when `chaseScheme` is `null`. Default is `1f1e23`
+        (a dark grey close to the wallpaper's base05 — not pure black).
+        Ignored when `chaseScheme` is set; the scheme provides its own
+        background.
       '';
     };
   };

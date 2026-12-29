@@ -14,11 +14,11 @@
     # both, and s2idle drains 5-10%/h while still tearing down WiFi — useless.
     kernelParams = ["mem_sleep_default=deep"];
 
-    # Boot splash: cyberpunk glitch burst over the chase animation.
-    # Logo height in pixels; trail = lit lambda + this many glow behind
-    # (0..6 — 6 lights every lambda).
+    # Boot splash: clean chase animation (no glitch burst).
+    # Background defaults to a dark grey (chaseBackground = "1f1e23")
+    # instead of pure black. Logo is the no-text logomark.
     plymouth = {
-      chaseTheme = "nixos-chase-glitch";
+      chaseTheme = "nixos-chase";
       chaseHeight = 320;
       chaseTrail = 4;
     };

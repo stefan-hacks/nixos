@@ -1,9 +1,5 @@
 # Graphical AMD workstation. Builds on base.
-{
-  config,
-  username,
-  ...
-}: {
+{username, ...}: {
   imports = [
     ./base.nix
     ../users/stefan-hacks/avatar.nix
@@ -57,16 +53,13 @@
   # is always available. We only need its colour extraction here — `autoEnable`
   # defaults to true, which would rewrite GNOME, kitty, neovim, GTK, and a
   # dozen other apps we already configure by hand. Turn it off so this
-  # profile just provides the wallpaper as the colour source.
+  # profile just provides the wallpaper as the colour source. Nothing in this
+  # profile currently consumes `config.lib.stylix.colors`; if you want a
+  # scheme-driven splash, see `chaseScheme` in modules/boot/plymouth.nix.
   stylix = {
     image = ../assets/wallpapers/wallpaper36.png;
     autoEnable = false;
   };
-
-  # Plymouth chase theme picks up Stylix colours so the boot splash matches
-  # the wallpaper. The plymouth module handles the per-package build (with
-  # the no-text logomark, a tighter viewBox, longer trail and smaller logo).
-  boot.plymouth.chaseScheme = config.lib.stylix.colors;
 
   home-manager.users.${username}.imports = [../home/desktop.nix];
 }
