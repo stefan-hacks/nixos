@@ -12,7 +12,23 @@
   boot = {
     # S3 deep sleep instead of s2idle (Modern Standby). The AMD BIOS exposes
     # both, and s2idle drains 5-10%/h while still tearing down WiFi — useless.
-    kernelParams = ["mem_sleep_default=deep"];
+    kernelParams = [
+      "mem_sleep_default=deep"
+      # `quiet` is added by modules/boot/quiet-boot.nix (imported via
+      # profiles/base.nix); don't duplicate it here.
+      # `splash` asks the kernel to hand off to Plymouth instead of dropping
+      # to text mode. (Added automatically by boot.plymouth.enable = true
+      # too; listing it here keeps the intent visible.)
+      # `boot_delay=0` removes the 3-second pre-splash wait Plymouth used
+      # to leave for the user to hit a key on slow hardware.
+      "boot_delay=0"
+    ];
+
+    # Drop the kernel's printk level so even emergency messages don't
+    # overwrite the splash. Combined with `quiet` this gives Plymouth the
+    # full screen from the moment KMS hands off. NixOS translates this to
+    # `loglevel=0` in kernelParams (you can see it in the merged list).
+    consoleLogLevel = 0;
 
     # Boot splash: clean chase animation (no glitch burst).
     # Background defaults to a dark grey (chaseBackground = "1f1e23")
