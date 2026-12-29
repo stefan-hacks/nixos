@@ -29,10 +29,21 @@
   system = pkgs.stdenv.hostPlatform.system;
   chase = inputs.nix-packages.packages.${system}.plymouth-nixos-chase;
   chaseGlitch = inputs.nix-packages.packages.${system}.plymouth-nixos-chase-glitch;
+
+  # `inputs.nix-packages` calls `package.nix` with these `settings` attrsets
+  # (see DanielTallon/nix-packages/flake.nix and the defaults in package.nix).
+  # `.override { settings = …; }` REPLACES the whole attrset, so we have to
+  # re-supply them — otherwise `glitch` would silently fall back to its
+  # default 0 and the theme would be built as `nixos-chase`, not
+  # `nixos-chase-glitch`.
+  variantBaseSettings = {
+    "nixos-chase" = {};
+    "nixos-chase-glitch" = {glitch = 2;};
+  };
 in {
   options.boot.plymouth.chaseTheme = mkOption {
     type = types.enum ["nixos-chase" "nixos-chase-glitch"];
-    default = "nixos-chase-glitch";
+    default = "nixos-chase";
     description = ''
       Which nixos-chase splash to use as `boot.plymouth.theme`.
 
@@ -51,7 +62,7 @@ in {
 
   options.boot.plymouth.chaseScheme = mkOption {
     type = types.nullOr (types.oneOf [
-      types.str # base16-schemes name (e.g. "nord", "dracula", "catppuccin-mocha")
+      types.str  # base16-schemes name (e.g. "nord", "dracula", "catppuccin-mocha")
       types.path # base16 yaml file
       types.attrs # { base00 = "#…"; … base0F = "#…"; } (Stylix-style)
     ]);
@@ -72,7 +83,11 @@ in {
       if config.boot.plymouth.chaseTheme == "nixos-chase-glitch"
       then chaseGlitch
       else chase;
-    themed = selected.override {settings.scheme = config.boot.plymouth.chaseScheme;};
+    themed = selected.override {
+      settings =
+        variantBaseSettings.${config.boot.plymouth.chaseTheme}
+        // {scheme = config.boot.plymouth.chaseScheme;};
+    };
   in {
     boot.plymouth = {
       enable = true;
