@@ -32,7 +32,7 @@
 in {
   options.boot.plymouth.chaseTheme = mkOption {
     type = types.enum ["nixos-chase" "nixos-chase-glitch"];
-    default = "nixos-chase";
+    default = "nixos-chase-glitch";
     description = ''
       Which nixos-chase splash to use as `boot.plymouth.theme`.
 
@@ -51,7 +51,7 @@ in {
 
   options.boot.plymouth.chaseScheme = mkOption {
     type = types.nullOr (types.oneOf [
-      types.str  # base16-schemes name (e.g. "nord", "dracula", "catppuccin-mocha")
+      types.str # base16-schemes name (e.g. "nord", "dracula", "catppuccin-mocha")
       types.path # base16 yaml file
       types.attrs # { base00 = "#…"; … base0F = "#…"; } (Stylix-style)
     ]);
