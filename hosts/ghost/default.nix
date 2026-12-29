@@ -14,9 +14,14 @@
     # both, and s2idle drains 5-10%/h while still tearing down WiFi — useless.
     kernelParams = ["mem_sleep_default=deep"];
 
-    # Boot splash: try the glitch variant for a while to compare against
-    # the clean chase. Flip to "nixos-chase" (or remove this line) to revert.
-    plymouth.chaseTheme = "nixos-chase-glitch";
+    # Boot splash: cyberpunk glitch burst over the chase animation.
+    # Logo height in pixels; trail = lit lambda + this many glow behind
+    # (0..6 — 6 lights every lambda).
+    plymouth = {
+      chaseTheme = "nixos-chase-glitch";
+      chaseHeight = 320;
+      chaseTrail = 4;
+    };
 
     # LUKS encrypted root — allow TRIM for SSD longevity.
     # The root device is declared in hardware-configuration.nix;

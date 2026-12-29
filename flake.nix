@@ -69,6 +69,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    # Stylix — extracts a base16 color scheme from the configured wallpaper and
+    # exposes it as `config.lib.stylix.colors`. Only used here to feed the
+    # plymouth boot splash; all other targets stay disabled.
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
