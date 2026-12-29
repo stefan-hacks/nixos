@@ -5,6 +5,10 @@
     ../../profiles/desktop.nix
     ../../profiles/laptop.nix
     ../../modules/system/ssd.nix
+    # Single-sign-on boot: type the LUKS passphrase once, GNOME auto-logs
+    # in + keyring unlocks from the kernel keyring. Requires all three
+    # passwords (LUKS, user, keyring) to match. See the module for caveats.
+    ../../modules/desktop/gnome-autologin.nix
   ];
 
   networking.hostName = "ghost";
