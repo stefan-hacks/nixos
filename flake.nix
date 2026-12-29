@@ -60,6 +60,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    # DanielTallon/nix-packages — provides the plymouth-nixos-chase boot splash
+    # consumed by modules/boot/plymouth.nix. Pre-built on danieltallon.cachix.org
+    # (added in modules/nix/binary-caches.nix).
+    nix-packages = {
+      url = "github:DanielTallon/nix-packages";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs = inputs @ {
