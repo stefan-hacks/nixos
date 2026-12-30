@@ -1,5 +1,7 @@
 # Example nginx Deployment and Service. Needs k3s.nix.
 _: {
+  imports = [./k3s.nix];
+
   services.k3s = {
     manifests.nginx = {
       enable = true;

@@ -8,6 +8,9 @@ on:
   # Allow manual runs from the Actions tab
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -26,7 +29,7 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Lint, format and orphan checks
         run: |
-          nix build .#checks.x86_64-linux.{deadnix,formatting,no-orphan-modules,optional-modules}
+          nix build .#checks.x86_64-linux.{deadnix,formatting,no-orphan-modules,optional-modules,host-invariants}
       - name: List hosts
         id: hosts
         run: |
