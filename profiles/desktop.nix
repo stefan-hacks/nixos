@@ -1,14 +1,12 @@
-# Graphical AMD workstation. Builds on base.
+# Graphical GNOME workstation. Builds on base and dev.
+# GPU and other machine-specific hardware is imported by the host.
 {username, ...}: {
   imports = [
     ./base.nix
-    ../users/stefan-hacks/avatar.nix
-    ../modules/boot/plymouth.nix
-    ../modules/hardware/amd-graphics.nix
+    ./dev.nix
+    ../users/${username}/avatar.nix
     ../modules/hardware/firmware.nix
     ../modules/hardware/bluetooth.nix
-    ../modules/hardware/fstrim.nix
-    ../modules/hardware/fprintd-ghost.nix
     ../modules/hardware/epomaker-he60.nix
     ../modules/system/zram.nix
     ../modules/desktop/gnome.nix
@@ -20,16 +18,9 @@
     ../modules/desktop/clipboard.nix
     ../modules/input/kanata/default.nix
     ../modules/input/kanata/resume.nix
-    ../modules/editors/neovim/default.nix
     ../modules/networking/mullvad.nix
     ../modules/security/ssh-askpass.nix
     ../modules/services/printing.nix
-    ../modules/virtualisation/libvirt.nix
-    ../modules/virtualisation/libvirt-default-network.nix
-    ../modules/packages/language-servers.nix
-    ../modules/packages/formatters.nix
-    ../modules/packages/linters.nix
-    ../modules/packages/infrastructure.nix
     ../modules/packages/wireshark.nix
     ../modules/desktop/terminal.nix
     ../modules/apps/office.nix
@@ -44,22 +35,9 @@
     ../modules/apps/localsend.nix
     ../modules/packages/media-processing.nix
     ../modules/packages/hardware-diagnostics.nix
-    ../modules/packages/ai-tools.nix
     ../modules/packages/terminal-toys.nix
     ../modules/packages/productivity.nix
   ];
-
-  # Stylix is imported at every host (lib/mkHost.nix) so `config.lib.stylix.colors`
-  # is always available. We only need its colour extraction here — `autoEnable`
-  # defaults to true, which would rewrite GNOME, kitty, neovim, GTK, and a
-  # dozen other apps we already configure by hand. Turn it off so this
-  # profile just provides the wallpaper as the colour source. Nothing in this
-  # profile currently consumes `config.lib.stylix.colors`; if you want a
-  # scheme-driven splash, see `chaseScheme` in modules/boot/plymouth.nix.
-  stylix = {
-    image = ../assets/wallpapers/wallpaper36.png;
-    autoEnable = false;
-  };
 
   home-manager.users.${username}.imports = [../home/desktop.nix];
 }

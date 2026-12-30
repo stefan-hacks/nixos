@@ -24,13 +24,25 @@
 #     https://jdw.codeberg.page/blog/nixos-automatic-login/.)
 #   * Sleep / lock: this only bypasses the initial boot login. After
 #     suspend or screen lock, GNOME still asks for the password (or
-#     fingerprint, if fprintd-ghost.nix is on).
+#     fingerprint, if fingerprint.nix is on).
 #
 # Revert: comment out the import in hosts/ghost/default.nix.
-{lib, ...}: {
+{
+  config,
+  username,
+  ...
+}: {
+  # Without disk encryption, autologin would hand the desktop to anyone.
+  assertions = [
+    {
+      assertion = config.boot.initrd.luks.devices != {};
+      message = "gnome-autologin.nix may only be imported by a host with LUKS encryption.";
+    }
+  ];
+
   services.displayManager.autoLogin = {
     enable = true;
-    user = "stefan-hacks";
+    user = username;
   };
 
   security.pam.services.gdm.enableGnomeKeyring = true;

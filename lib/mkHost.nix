@@ -9,8 +9,9 @@ inputs.nixpkgs.lib.nixosSystem {
   modules = [
     ../hosts/${hostName}
     inputs.home-manager.nixosModules.home-manager
-    inputs.stylix.nixosModules.stylix
     {
+      networking.hostName = inputs.nixpkgs.lib.mkDefault hostName;
+
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;

@@ -4,7 +4,7 @@ Flake with Home Manager for four hosts, on `nixos-26.11`.
 
 | Host | Machine | Profiles |
 |---|---|---|
-| `ghost` | HP EliteBook 845 (AMD), LUKS root and swap | desktop, laptop |
+| `ghost` | HP EliteBook 845 (AMD), LUKS root and swap | desktop (with dev), laptop |
 | `titan` | AMD mini-PC, LUKS + LVM | desktop |
 | `minimal` | headless template | base |
 | `server` | headless template | base |
@@ -15,7 +15,8 @@ Flake with Home Manager for four hosts, on `nixos-26.11`.
 flake.nix            inputs, hosts, formatter, checks
 lib/mkHost.nix       builds one host
 hosts/<name>/        only what is unique to that machine
-profiles/            base, desktop, laptop: lists of imports
+profiles/            base, dev, desktop, laptop: lists of imports
+pkgs/                derivations built by this repo
 modules/apps/        graphical applications, one subject per file
 modules/             one system per file, grouped by area
 home/                Home Manager: cli.nix (all hosts), desktop.nix (graphical)
@@ -60,7 +61,18 @@ Not imported by default. Add to a host's `imports`:
   `nix flake check` fails on a module nothing imports.
 - Hardware fixes for one machine are imported by that host, never by a profile.
 
+## Boot splash
+
+Every host gets Plymouth from `profiles/base.nix`. With LUKS it draws the
+passphrase prompt; without LUKS it shows the splash and boots on. A host that
+loads no GPU driver in the initrd also imports `modules/boot/plymouth-simpledrm.nix`.
+`nix flake check` fails if a host disables the splash, or enables autologin
+without LUKS.
+
 ## Before installing on a machine
+
+SSH accepts keys only, and the repo declares none yet. Add yours to
+`users.users.<name>.openssh.authorizedKeys.keys` before relying on remote access.
 
 Replace `hosts/<name>/hardware-configuration.nix` with the one generated on that
 machine and check any LUKS UUIDs in the host's `default.nix`. The `minimal` and

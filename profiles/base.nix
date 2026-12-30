@@ -1,9 +1,11 @@
 # Every host, headless included.
 {username, ...}: {
   imports = [
-    ../users/stefan-hacks/account.nix
+    ../users/${username}/account.nix
     ../modules/boot/systemd-boot.nix
     ../modules/boot/quiet-boot.nix
+    ../modules/boot/plymouth.nix
+    ../modules/hardware/fstrim.nix
     ../modules/system/locale.nix
     ../modules/system/logrotate.nix
     ../modules/system/earlyoom.nix
@@ -32,7 +34,6 @@
     ../modules/packages/shell-tools.nix
     ../modules/packages/text-data.nix
     ../modules/packages/git.nix
-    ../modules/packages/build-tools.nix
     ../modules/packages/networking.nix
     ../modules/packages/monitoring.nix
     ../modules/packages/nix-tools.nix

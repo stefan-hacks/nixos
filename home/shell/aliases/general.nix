@@ -4,7 +4,7 @@
     sudo = "sudo "; # trailing space: aliases (colourify, ...) expand after sudo
     c = "clear";
     e = "exit";
-    kssh = "kitten ";
+    kssh = "kitten ssh";
     src = "source ~/.bashrc";
     h = "history";
     j = "jobs -l";

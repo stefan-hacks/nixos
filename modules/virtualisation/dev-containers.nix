@@ -1,6 +1,8 @@
 # Debian and Rocky practice containers, reachable over SSH on localhost.
 # Requires podman.nix. Only authorized_keys is shared, never private keys.
 {username, ...}: {
+  imports = [./podman.nix];
+
   systemd.tmpfiles.rules = [
     "d /home/${username}/.ssh 0700 ${username} users -"
     "f /home/${username}/.ssh/authorized_keys 0600 ${username} users -"
