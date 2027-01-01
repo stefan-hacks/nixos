@@ -14,7 +14,6 @@
     ../modules/hardware/fwupd.nix
     ../modules/nix/nix-settings.nix
     ../modules/nix/binary-caches.nix
-    ../modules/nix/nixpkgs.nix
     ../modules/nix/nh.nix
     ../modules/networking/networkmanager.nix
     ../modules/networking/dns.nix
