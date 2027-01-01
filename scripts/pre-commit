@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Normalise nix-my-gnome generated files before commit.
+# Tracked in the repo (core.hooksPath = scripts) so the same rules apply
+# on every clone, not just this machine.
+set -euo pipefail
+
+files=(
+  "home/gnome/accessibility.nix"
+  "home/gnome/app-folders.nix"
+  "home/gnome/default.nix"
+  "home/gnome/gtk.nix"
+  "home/gnome/input-devices.nix"
+  "home/gnome/media.nix"
+  "home/gnome/misc-apps.nix"
+  "home/gnome/misc.nix"
+  "home/gnome/mutter.nix"
+  "home/gnome/nautilus.nix"
+  "home/gnome/notifications.nix"
+  "home/gnome/settings-daemon.nix"
+  "home/gnome/shell-extensions.nix"
+  "home/gnome/shell.nix"
+  "home/gnome/virt-manager.nix"
+  "home/gnome/window-manager.nix"
+)
+
+for f in "${files[@]}"; do
+  [[ -f "$f" ]] || continue
+
+  # statix: normalise empty-pattern signatures to {lib, ...}:
+  sed -i 's/^\s*{ \.\.\. }\s*:\s*{/\{lib, ...\}: {/' "$f"
+  sed -i 's/^\s*{\.\.\.}\s*:\s*{/\{lib, ...\}: {/' "$f"
+  sed -i 's/^\s*{}\s*:\s*{/\{lib, ...\}: {/' "$f"
+
+  # Nix parser: fix mkInt64 -1 → mkInt64 (-1) (subtraction ambiguity)
+  sed -i 's/mkInt64 -\([0-9]\+\)/mkInt64 (-\1)/g' "$f"
+done
+
+# Ensure Isle extension UUID is present in the generated shell list
+if [[ -f "home/gnome/shell.nix" ]] && ! grep -q 'isle@zickrian.github.io' home/gnome/shell.nix; then
+  sed -i 's/"user-theme@gnome-shell-extensions.gcampax.github.com"];/"user-theme@gnome-shell-extensions.gcampax.github.com" "isle@zickrian.github.io"];/' home/gnome/shell.nix
+fi
+
+# Surface the formatting check the way CI does. Without this, drifts like
+# `types.str  # comment` (extra space before #) only surface in GitHub
+# Actions and break the merge. `alejandra` rewrites them in place.
+if command -v alejandra >/dev/null 2>&1; then
+  alejandra \
+    $(find . -name '*.nix' \
+      -not -path './home/gnome/*' \
+      -not -path './.git/*' \
+      -not -path './result*' \
+    ) 2>/dev/null || true
+  # Stage any rewrites so the commit captures them.
+  git add -u
+fi
+
+exit 0
