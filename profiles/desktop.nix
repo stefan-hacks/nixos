@@ -18,6 +18,7 @@
     ../modules/desktop/clipboard.nix
     ../modules/input/kanata/default.nix
     ../modules/input/kanata/resume.nix
+    ../modules/input/resume.nix
     ../modules/networking/mullvad.nix
     ../modules/security/ssh-askpass.nix
     ../modules/services/printing.nix

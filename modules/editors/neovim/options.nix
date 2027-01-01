@@ -16,7 +16,9 @@
     };
     spellcheck = {
       enable = true;
-      programmingWordlist.enable = true;
+      # The upstream `programmingWordlist.enable` toggle was removed in nvf
+      # (Dirtytalk is unmaintained and no longer works). Plain spellcheck
+      # is still on; just no extra programming wordlist.
     };
   };
 }
