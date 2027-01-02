@@ -59,11 +59,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798732879,
-        "narHash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c=",
+        "lastModified": 1798905120,
+        "narHash": "sha256-FIQij+2cDmfDlf0eaMXBWUuYlqFn5F6EXxMrTk6Pf2I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
+        "rev": "812004413c825e2b095c859c386e9c05f69d2294",
         "type": "github"
       },
       "original": {
@@ -228,11 +228,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1798585937,
-        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+        "lastModified": 1798707818,
+        "narHash": "sha256-TbqgSnCgbXo0j6r/7eFWSHj5cYQFL4CGfG7kNivfRgU=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+        "rev": "11059ad89cac3bcc4be50a035eeceb52e0545eec",
         "type": "github"
       },
       "original": {
@@ -378,11 +378,11 @@
     "vellum": {
       "flake": false,
       "locked": {
-        "lastModified": 1794117197,
-        "narHash": "sha256-LKFHxe+n/Rugg5hTsRjKtu+f8Yr9cPOPgLoOcin+HBk=",
+        "lastModified": 1798908516,
+        "narHash": "sha256-d1frjPLuFUbVf1MkHp2mWcs7FL8gfTtKZgC4z7hdJHE=",
         "owner": "blackhat-7",
         "repo": "vellum.nvim",
-        "rev": "4ec5d4979f7d3fb08a799a432a71b4c7feee9144",
+        "rev": "88f95caff404ee75d77a2381f80793b740a5c272",
         "type": "github"
       },
       "original": {
